@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mix Advanced 312 · Study Hub</title>
+<style>
+:root{
+  --navy:#1c3559; --navy2:#152a48; --lime:#c8d644; --crimson:#9c1f40; --blue:#3a8ee6;
+  --bg:#f3f6fb; --card:#ffffff; --ink:#1f2a3a; --muted:#5b6b82; --line:#dde3ec;
+  --code:#1e2430; --codeink:#dce2ea; --soft:#eef2f8; --ok:#2e9d57; --bad:#d23c55;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;line-height:1.7;font-size:17px}
+a{color:var(--blue)}
+code{font-family:Consolas,"Fira Code",Menlo,monospace;font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre.code{background:var(--code);color:var(--codeink);border-radius:8px;padding:16px 18px;overflow-x:auto;margin:12px 0;font-size:14.5px;line-height:1.6}
+pre.code code{background:none;padding:0;font-size:inherit;color:inherit}
+.k{color:#6cb4ff}.n{color:#b5cea8}.s{color:#ce9178}.c{color:#6a9955;font-style:italic}.f{color:#4ec9b0}
+
+/* top bar */
+.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.top-in{max-width:1200px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:14px;min-height:60px}
+.brand{font-weight:800;letter-spacing:.3px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.brand .dot{background:var(--lime);color:var(--navy2);border-radius:6px;padding:2px 8px;font-size:13px}
+nav.tabs{display:flex;gap:6px;flex:1;overflow-x:auto;scrollbar-width:none;padding:6px 0}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{color:#e3eaf5;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:15.5px;font-weight:700;white-space:nowrap}
+nav.tabs a:hover{background:rgba(255,255,255,.08);color:#fff}
+nav.tabs a.on{background:var(--lime);color:var(--navy2)}
+.themebtn{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer;font-size:14px}
+
+.wrap{max-width:1200px;margin:0 auto;padding:24px 16px 60px}
+.view{display:none}.view.on{display:block}
+
+/* home */
+.hero{background:var(--navy);color:#fff;border-radius:14px;padding:34px 30px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,4vw,40px);line-height:1.2;margin-bottom:10px}
+.hero p{color:#d7e0ee;max-width:640px}
+.hero .plus{position:absolute;right:40px;top:30px;width:36px;height:36px;opacity:.9}
+.hero .plus::before,.hero .plus::after{content:"";position:absolute;background:var(--lime);border-radius:4px}
+.hero .plus::before{left:13px;top:0;width:10px;height:36px}.hero .plus::after{top:13px;left:0;height:10px;width:36px}
+.hero .ring{position:absolute;right:110px;bottom:24px;width:34px;height:34px;border:8px solid var(--crimson);border-radius:50%}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:22px}
+.step.c1{border-top:6px solid #3a8ee6}.step.c2{border-top:6px solid #2e9d57}.step.c3{border-top:6px solid #c8a400}.step.c4{border-top:6px solid #e07b24}.step.c5{border-top:6px solid #9c1f40}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none;color:var(--ink);display:block;transition:transform .12s,border-color .12s}
+.step:hover{transform:translateY(-2px);border-color:var(--lime)}
+.step .num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--lime);color:var(--navy2);font-weight:800;align-items:center;justify-content:center;margin-bottom:8px}
+.step h3{font-size:21px;margin-bottom:2px}
+.step p{color:var(--muted);font-size:16px}
+.namebox{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.namebox input{flex:1;min-width:200px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:16px;background:var(--bg);color:var(--ink)}
+
+/* book */
+.book{display:grid;grid-template-columns:260px 1fr;gap:26px;align-items:start}
+@media (max-width:860px){.book{grid-template-columns:1fr}.toc{display:none}.jump{display:block!important}}
+.jump{display:none;position:sticky;top:132px;z-index:5;margin-bottom:12px}
+.jump select{width:100%;padding:12px;font-size:16px;border-radius:12px;border:2px solid var(--lime);background:var(--card);color:var(--ink);font-weight:700}
+.toc{position:sticky;top:78px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;max-height:calc(100vh - 100px);overflow:auto}
+.toc b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:8px}
+.toc a{display:block;color:var(--ink);text-decoration:none;font-size:14.5px;padding:6px 8px;border-radius:6px;line-height:1.35}
+.toc a:hover{background:var(--soft)}
+.content{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px clamp(16px,4vw,40px);min-width:0}
+.content h1{font-size:30px;line-height:1.25;margin-bottom:6px}
+.content .sub{color:var(--muted);margin-bottom:10px}
+.content h2{font-size:25px;margin:34px 0 10px;padding-top:14px;border-top:3px solid var(--soft);scroll-margin-top:200px;color:var(--navy)}
+.content h3{font-size:19px;margin:22px 0 8px}
+.content p{margin:8px 0}
+.content ul,.content ol{margin:8px 0 8px 22px}
+.content li{margin:4px 0}
+.note{background:rgba(200,214,68,.16);border-left:5px solid var(--lime);padding:10px 14px;border-radius:6px;margin:12px 0}
+.tbl{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+details.answers{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+details summary{cursor:pointer;font-weight:700;color:var(--blue)}
+.gq{border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:14px 0}
+.gq h3{margin:0 0 6px;font-size:15px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.gq details{margin-top:8px}
+.ans{font-weight:800;font-size:18px;color:var(--ok)}
+.lead{font-size:17px}
+
+/* block look */
+.blk{display:inline-flex;flex-direction:column;gap:0;background:#dcdcdc;padding:14px;border-radius:6px;margin:10px 0;max-width:100%;overflow-x:auto}
+.b-start{background:#5bc84a;color:#fff;font-weight:600;padding:8px 16px;border-radius:14px 14px 4px 4px;display:inline-block;width:max-content}
+.b-loop{background:#f1b13c;color:#fff;padding:10px 14px 26px;border-radius:4px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;margin-top:-2px}
+.b-range{background:#64808f;border-radius:8px;padding:4px 10px;display:inline-flex;gap:8px;align-items:center}
+.b-range i{font-style:normal;background:#fff;color:#444;border-radius:6px;padding:2px 10px}
+
+/* exams list */
+.exams{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.ex h3{font-size:20px}
+.ex .meta{color:var(--muted);font-size:14.5px}
+.ex .best{font-size:14px;color:var(--ok);font-weight:700;min-height:20px}
+.btn{background:var(--blue);color:#fff;border:none;border-radius:6px;padding:11px 22px;font-size:16px;cursor:pointer;font-weight:600;font-family:inherit}
+.btn:hover{filter:brightness(1.07)}
+.btn.lime{background:var(--lime);color:var(--navy2)}
+.btn.finish{background:var(--crimson)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+
+/* exam screen — in the style of the real exam */
+.exam{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px clamp(14px,3vw,34px) 30px}
+.ex-bar{background:#c8c8c8;color:#333;font-weight:700;padding:5px 20px;font-size:17px}
+.ex-info{text-align:right;font-size:15px;margin:6px 0 18px;line-height:1.55}
+.ex-info .low{color:var(--bad);font-weight:700}
+.qnav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.qnav button{width:38px;height:38px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:700;font-family:inherit}
+.qnav button.done{background:#dbe9fb;border-color:#9cc3f0;color:#1c3559}
+.qnav button.cur{outline:3px solid var(--lime)}
+.qtitle{font-weight:700;color:var(--navy);font-size:17px;margin-bottom:12px}
+.qhint{font-size:14px;color:var(--muted);margin:10px 0 8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.opts.mono{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.opt{border:1px solid #bbb;background:var(--card);color:var(--ink);padding:14px 16px;text-align:left;cursor:pointer;font-size:15.5px;box-shadow:0 1px 3px rgba(0,0,0,.12);font-family:inherit;min-height:56px}
+.opt.mono{font-family:Consolas,Menlo,monospace;white-space:pre;font-size:13.5px}
+.opt:hover{border-color:var(--blue)}
+.opt.sel{border:2px solid var(--blue);background:#e5f0fd;color:#1c3559}
+.ta{width:100%;min-height:70px;border:1px solid #bbb;padding:10px 12px;font-size:16px;font-family:Consolas,Menlo,monospace;background:var(--card);color:var(--ink)}
+.gapcode{background:transparent;color:var(--ink);font-family:Consolas,Menlo,monospace;font-size:14.5px;line-height:1.9;white-space:pre;overflow-x:auto;padding:6px 0}
+.gapin{font-family:Consolas,Menlo,monospace;font-size:14.5px;border:none;border-bottom:1px dashed #888;background:#eaf3fd;color:#1c3559;padding:2px 6px;width:220px}
+.exnav{display:flex;justify-content:space-between;margin-top:24px;gap:10px;flex-wrap:wrap}
+
+/* result */
+.res-head{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.ring{width:140px;height:140px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--soft) 0)}
+.ring>div{width:108px;height:108px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font-size:32px}.ring span{font-size:13px;color:var(--muted)}
+.rv{border:1px solid var(--line);border-left:6px solid var(--ok);border-radius:8px;padding:12px 16px;margin:10px 0}
+.rv.no{border-left-color:var(--bad)}
+.rv .tag{font-size:13px;color:var(--muted)}
+.rv .you{color:var(--bad);font-weight:600}
+.rv .right{color:var(--ok);font-weight:700}
+.hidden{display:none!important}
+footer{color:var(--muted);text-align:center;font-size:13px;padding:20px}
+@media (max-width:700px){.top-in{flex-wrap:wrap;gap:0;padding:8px 10px}.brand{width:100%;justify-content:center}nav.tabs{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;overflow:visible}nav.tabs a{text-align:center;padding:7px 4px;font-size:14px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="brand"><span class="dot">312</span> Mix Advanced Study Hub</div>
+  <nav class="tabs" id="tabs">
+    <a href="#home" data-v="home">🏠 Start</a>
+    <a href="#book1" data-v="book1">📘 Book 1</a>
+    <a href="#book2" data-v="book2">📗 Book 2</a>
+    <a href="#guide" data-v="guide">✅ Solutions</a>
+    <a href="#tips" data-v="tips">💡 Tips</a>
+    <a href="#exams" data-v="exams">📝 Exams</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="view" id="v-home">
+    <div class="hero"><span class="plus"></span><span class="ring"></span>
+      <h1>Get ready for your exam! 🚀</h1>
+      <p>Follow the 5 steps. Read, practise, then take the exams.</p>
+    </div>
+    <div class="namebox"><b>👋 Your name:</b><input id="nameIn" placeholder="Write your name for the exams" maxlength="30"></div>
+    <div class="steps">
+      <a class="step c1" href="#book1"><span class="num">1</span><h3>📘 Read Book 1</h3><p>Sessions 1–8</p></a>
+      <a class="step c2" href="#book2"><span class="num">2</span><h3>📗 Read Book 2</h3><p>Sessions 9–16</p></a>
+      <a class="step c3" href="#guide"><span class="num">3</span><h3>✅ Practice test</h3><p>10 questions with answers</p></a>
+      <a class="step c4" href="#tips"><span class="num">4</span><h3>💡 Exam tips</h3><p>Small things the exam asks</p></a>
+      <a class="step c5" href="#exams"><span class="num">5</span><h3>📝 Take the exams</h3><p>Exam 1, Exam 2 and the Final</p></a>
+    </div>
+  </section>
+
+  <section class="view" id="v-book1"><div class="jump" id="jump1"></div><div class="book"><aside class="toc" id="toc1"></aside><article class="content" id="c1"><h1>📘 Book 1 · Sessions 1–8</h1><p>This book explains everything we learned in Sessions 1–8 of Mix Advanced, with small code examples from our games and 50 practice questions at the end.</p>
+<h2>How to use this book</h2>
+<p>Each chapter is one session: the game we built, the new ideas, a small piece of our real code, and a &quot;Watch out!&quot; box with the most common mistakes.</p>
+<ol><li>Read the chapter after the lesson, while you still remember the game.</li><li>Open the game on the Logiscool platform and find the code from the chapter.</li><li>Try the &quot;Try it yourself&quot; idea at the end of each chapter.</li><li>When you finish all chapters, answer the 50 practice questions <b>on paper first</b>, then check the answers at the end.</li></ol>
+<p>All code in this book is the Python (Mix mode) version of our Scoolcode projects.</p>
+<h2>Session 1 – Lists and functions: the number memory game</h2>
+<p><b>The game:</b> numbers from 1 to the chosen difficulty appear on the screen, then turn into blue squares. You must click the squares in order (1, 2, 3…) from memory. Chimpanzees are famous for being amazing at this game!</p>
+<h3>What is a list?</h3>
+<p>A <b>list</b> is one variable that holds many values, like a train with many carriages. We write it with <b>square brackets</b> <code>[ ]</code>.</p>
+<pre class="code"><code>numberList = [1, 2, 3, 4]</code></pre>
+<p>Every item has a position number called an <b>index</b>. The index always starts at <b>0</b>, not 1:</p>
+<div class="tbl"><table><tr><th>Index</th><th>0</th><th>1</th><th>2</th><th>3</th></tr><tr><td>Value</td><td>1</td><td>2</td><td>3</td><td>4</td></tr></table></div>
+<p>So <code>numberList[0]</code> is 1 and <code>numberList[1]</code> is 2.</p>
+<h3>Useful list commands</h3>
+<div class="tbl"><table><tr><th>Command</th><th>What it does</th><th>Example with <code>[1, 2, 3]</code></th></tr><tr><td><code>append(x)</code></td><td>adds x to the end</td><td><code>append(4)</code> → <code>[1, 2, 3, 4]</code></td></tr><tr><td><code>pop(0)</code></td><td>removes the item at index 0</td><td>→ <code>[2, 3]</code></td></tr><tr><td><code>len(list)</code></td><td>tells how many items there are</td><td><code>len([1, 2, 3])</code> → 3</td></tr><tr><td><code>list[i]</code></td><td>reads the item at index i</td><td><code>list[2]</code> → 3</td></tr></table></div>
+<p>In our game, <code>numberList</code> remembers which number must be clicked next. When you click a square, we check it against <code>numberList[0]</code>, then remove it with <code>pop(0)</code>. When <code>len(numberList) == 0</code>, the round is over.</p>
+<pre class="code"><code>when clicked:
+    if costumeId == 1:
+        if cloneId != numberList[0]:
+            canWin = False
+        numberList.pop(0)
+        hide()
+        if len(numberList) == 0:
+            if canWin == True:
+                correct += 1
+            broadcast(&quot;restart&quot;)</code></pre>
+<h3>Boolean (logical) variables</h3>
+<p><code>canWin</code> can only be <code>True</code> or <code>False</code>. It starts as <code>True</code>. One wrong click makes it <code>False</code>, so you can&#x27;t score in that round.</p>
+<h3>Functions</h3>
+<p>A <b>function</b> is a piece of code with a name that we can use again and again. We create it with <code>def</code> and run it by writing its name with brackets. Our <code>rePosition()</code> function places every number so they don&#x27;t overlap:</p>
+<pre class="code"><code>def rePosition():
+    index = 1
+    while index &lt;= difficulty:
+        Numbers.getClone(index).setPosition(-200 + randrange(10) * 50, -150 + randrange(6) * 50)
+        while Numbers.getClone(index).touchingActorOrClone(Numbers):
+            Numbers.getClone(index).setPosition(-200 + randrange(10) * 50, -150 + randrange(6) * 50)
+        index += 1
+    broadcast(&quot;showLevel&quot;)</code></pre>
+<h3>Clones and signals</h3>
+<ul><li><code>createClone(self)</code> makes a copy of the actor. Each clone has its own number: <code>cloneId</code> (1, 2, 3…). The original actor is clone <b>0</b>.</li><li><code>isClone</code> is <code>True</code> for copies and <code>False</code> for the original.</li><li><code>broadcast(&quot;showLevel&quot;)</code> sends a message. Every actor with <code>when signalReceived(&quot;showLevel&quot;)</code> reacts to it.</li><li><b>Smart trick:</b> we set <code>opacity = 0</code> while the numbers move into place, so the player can&#x27;t see them jumping around.</li></ul>
+<div class="note"><p><b>Watch out!</b> The first item of a list is at index 0. <code>numberList[1]</code> is the SECOND item.</p></div>
+<p><b>Try it yourself:</b> add an actor that says &quot;Correct!&quot; or &quot;Wrong!&quot; after each round.</p>
+<h2>Session 2 – Physics: the basketball game</h2>
+<p><b>The game:</b> press space and the ball starts to fall. Press space again and the ball is thrown toward the mouse pointer. Get it into the basket made of 3 planks!</p>
+<h3>Every actor has physics</h3>
+<p>In Scoolcode every actor has hidden physics settings. Type <code>physics.</code> and the editor shows all of them. The three most important ones:</p>
+<div class="tbl"><table><tr><th>Setting</th><th>When it is <code>True</code></th><th>Default</th></tr><tr><td><code>physics.isStatic</code></td><td>the actor stays in place: it can&#x27;t fall and can&#x27;t be pushed</td><td><code>True</code></td></tr><tr><td><code>physics.isSensor</code></td><td>the actor can feel when something touches it</td><td><code>True</code></td></tr><tr><td><code>physics.isCollides</code></td><td>the actor bumps into other actors</td><td><code>True</code></td></tr></table></div>
+<p>To make the ball fall, we simply turn static off: <code>physics.isStatic = False</code>.</p>
+<p>We also choose the <b>collision shape</b>, the invisible outline used for touching: <code>&quot;circle&quot;</code>, <code>&quot;box&quot;</code> or <code>&quot;polygon&quot;</code>.</p>
+<h3>Pushing an actor: two different commands</h3>
+<div class="tbl"><table><tr><th>Command</th><th>What it does</th><th>Think of it like…</th></tr><tr><td><code>physics.applyForce(power, direction)</code></td><td><b>adds</b> a push to the movement it already has</td><td>kicking a ball that is already rolling</td></tr><tr><td><code>physics.setVelocity(speed, direction)</code></td><td><b>overwrites</b> the old movement with a brand new one</td><td>catching the ball and throwing it again</td></tr></table></div>
+<p>Both need two values: how strong and which direction.</p>
+<p>Our throw uses <code>setVelocity</code>. The farther the mouse is from the ball, the stronger the throw:</p>
+<pre class="code"><code>when keyPressed(&quot;space&quot;):
+    if canShoot and gameStart:
+        canShoot = False
+        physics.setVelocity(distanceTo(Pointer.position) / 2, directionTo(Pointer.position))
+    else:
+        if not gameStart:
+            gameStart = True</code></pre>
+<ul><li><code>distanceTo(...)</code> tells how far away something is.</li><li><code>directionTo(...)</code> tells which direction it is in.</li><li><code>canShoot</code> makes sure we can throw only <b>once</b> per try.</li></ul>
+<h3>How do we know we won?</h3>
+<p>The ball might fall into the basket and bounce out again. So we wait until the ball is inside the basket area, wait <b>0.5 seconds</b>, and check again. If it is still there, we won!</p>
+<div class="note"><p><b>Watch out!</b> <code>applyForce</code> adds to the old movement, <code>setVelocity</code> replaces it. This is a favourite quiz question!</p></div>
+<p><b>Try it yourself:</b> put the basket in a random place each time you win.</p>
+<h2>Session 3 – Sum: the UFO snack game</h2>
+<p><b>The game:</b> you steer a UFO with the left and right arrows and collect snacks. Green snacks make the UFO&#x27;s tail longer, red snacks make it shorter, yellow snacks are just counted. Collect enough and you win!</p>
+<h3>What is an algorithm?</h3>
+<p>An <b>algorithm</b> is a list of steps to follow to get a result, like a recipe for a cake. Some algorithms are used so often that they have names. We call them <b>programming theorems</b>. The first one is the <b>sum</b>.</p>
+<h3>The sum theorem</h3>
+<p>To add up numbers:</p>
+<ol><li>Make a variable for the result and start it at <b>0</b>.</li><li>Go through the numbers one by one.</li><li>Add each number to the result with <code>+=</code>.</li></ol>
+<pre class="code"><code>myList = [3, 5, 2]
+total = 0
+i = 0
+while i &lt; len(myList):
+    total += myList[i]
+    i += 1
+# total is now 10</code></pre>
+<p><code>total += 5</code> is a short way to write <code>total = total + 5</code>.</p>
+<p>Why start at 0? Because adding 0 changes nothing. But for <b>multiplying</b> we start at <b>1</b>, because anything times 0 is 0!</p>
+<h3>The sum in our game</h3>
+<p>Every green snack adds to two variables: <code>power</code> (tail length) and <code>greenEaten</code> (how many we ate). A red snack takes power away.</p>
+<pre class="code"><code>if costumeId == 1 and gameOn:
+    power += 0.1
+    greenEaten += 1
+else:
+    if costumeId == 3 and gameOn:
+        power -= 0.1
+        redEaten += 1</code></pre>
+<p>The tail pieces are clones that live for <code>wait(power)</code> seconds, so more power means a longer tail.</p>
+<h3>Global variables</h3>
+<p>A <b>global</b> variable is created on the stage (backdrop). Every actor can read it and change it, for example <code>power</code>, <code>limit</code> and <code>gameOn</code>.</p>
+<div class="note"><p><b>Watch out!</b> Adding a negative number makes the sum smaller: 5 + (−2) = 3.</p></div>
+<p><b>Try it yourself:</b> add a fourth snack colour that gives double power.</p>
+<h2>Session 4 – Minimum selection: the drone game</h2>
+<p><b>The game:</b> fly from the left side to the right side, switch on the lever in the middle, and don&#x27;t touch the drones. Every crash counts as a death. Your best result is the game with the <b>fewest</b> deaths.</p>
+<h3>How do we find the smallest number?</h3>
+<p>Remember the game we played in class: everyone stood in a line to find the shortest student.</p>
+<ol><li>We pretend the <b>first</b> student is the shortest.</li><li>We compare them with the next student. If the next one is shorter, they become the new &quot;shortest&quot;.</li><li>We keep going until the end of the line.</li></ol>
+<p>The computer does exactly the same thing:</p>
+<pre class="code"><code>def findmyminimum():
+    mymin = mylist[0]          # start with the first item
+    i = 1                      # so we start comparing from index 1
+    while i &lt; len(mylist):
+        if mylist[i] &lt; mymin:  # found a smaller one?
+            mymin = mylist[i]  # it is the new minimum
+        i += 1
+    bestResult = mymin</code></pre>
+<p><b>Why start with the first item and not with 0?</b> Imagine the list <code>[5, 8, 3]</code>. If <code>mymin</code> started at 0, nothing in the list is smaller than 0, so the answer would be 0, and 0 is not even in the list!</p>
+<p><b>Why does </b><b><code>i</code></b><b> start at 1?</b> Because the item at index 0 is already our starting value. There is no need to compare it with itself.</p>
+<h3>Maximum selection</h3>
+<p>To find the <b>biggest</b> number, change only one thing: use <code>&gt;</code> instead of <code>&lt;</code>.</p>
+<pre class="code"><code>mymax = mylist[0]
+i = 1
+while i &lt; len(mylist):
+    if mylist[i] &gt; mymax:
+        mymax = mylist[i]
+    i += 1</code></pre>
+<h3>In our game</h3>
+<p>When we reach the right side with the lever on, <code>updatemylist()</code> adds the number of deaths to <code>mylist</code>, then <code>findmyminimum()</code> updates <code>bestResult</code>.</p>
+<div class="note"><p><b>Watch out!</b> Equal is not smaller. If <code>mymin</code> is 2 and the next item is also 2, <code>2 &lt; 2</code> is <code>False</code>, so nothing changes.</p></div>
+<div class="note"><p><b>Watch out!</b> With negative numbers, the one closest to 0 is the biggest: in <code>[-7, -3, -12]</code> the maximum is −3 and the minimum is −12.</p></div>
+<p><b>Try it yourself:</b> add a second item to collect before you can win.</p>
+<h2>Session 5 – Minimum, maximum and average: the ball bouncing game</h2>
+<p><b>The game:</b> move a plank with the mouse and keep the ball in the air. Gravity pulls the ball down. If it touches the bottom, the round is over. At the end we see the best score, the best time and the <b>average</b> time.</p>
+<h3>Average</h3>
+<p>The <b>average</b> is the sum of all values divided by how many values there are.</p>
+<div class="note"><p>average = sum ÷ length</p></div>
+<p>Example: <code>[2, 4, 6, 8]</code> → (2 + 4 + 6 + 8) ÷ 4 = 20 ÷ 4 = <b>5</b></p>
+<p>So average uses two things we already know: the <b>sum</b> theorem and <code>len()</code>.</p>
+<h3>Functions that give back a value</h3>
+<p>A function can do a job <b>and</b> send an answer back with <code>return</code>. Our <code>timeAverage()</code> function returns the average time:</p>
+<pre class="code"><code>def timeAverage():
+    mysum = 0
+    i = 0
+    while i &lt; len(timelist):
+        mysum += timelist[i]
+        i += 1
+    return round(mysum / len(timelist) * 1000) / 1000</code></pre>
+<p>Then we use the answer like a normal value: <code>avg = timeAverage()</code>.</p>
+<p><b>The rounding trick:</b> <code>round()</code> rounds to a whole number. To keep 3 decimal places we multiply by 1000, round, then divide by 1000.</p>
+<p>Example: 5 ÷ 3 = 1.6666… → ×1000 = 1666.67 → round = 1667 → ÷1000 = <b>1.667</b></p>
+<p>Functions can also receive values called <b>parameters</b>, put inside the brackets. A parameter can be almost anything: a number, a text, even an actor.</p>
+<h3>Keeping the best result (maximum)</h3>
+<p>After each round we compare the new result with the best one so far. This is the maximum selection, one round at a time:</p>
+<pre class="code"><code>if time_max &lt; time:
+    time_max = time
+if pong_max &lt; pong:
+    pong_max = pong</code></pre>
+<h3>Physics and the timer</h3>
+<ul><li><code>physics.verticalGravity = 30</code> makes the ball fall.</li><li>When the ball touches the plank, <code>physics.applyForce(...)</code> pushes it up again and <code>pong</code> grows by 1.</li><li><code>Timer.reset()</code> starts the stopwatch and <code>Timer.read()</code> reads it.</li></ul>
+<h3>Monitors</h3>
+<p>A <b>monitor</b> is a text box that shows a variable on the screen. We can set its position, font size and colours with <code>createMonitor(...)</code>, and remove it with <code>deleteMonitor(...)</code>.</p>
+<div class="note"><p><b>Watch out!</b> The average is not the sum. For <code>[2, 4, 6, 8]</code> the sum is 20 but the average is 5.</p></div>
+<p><b>Try it yourself:</b> give the player 3 lives before the game is over.</p>
+<h2>Session 6 – Conditional sum and counting: the monster defense game</h2>
+<p><b>The game:</b> monsters walk in from the right. You move up and down on the left and shoot fireballs with space. You have 6 fireballs, then you must wait to reload. Some monsters need more than one hit.</p>
+<h3>Conditional sum</h3>
+<p>Sometimes we only want to add <b>some</b> of the numbers. We add an <code>if</code> inside the sum loop. Here we add only the even numbers:</p>
+<pre class="code"><code>list1 = [4, 7, 10, 3, 6]
+sum = 0
+i = 0
+while i &lt; len(list1):
+    if list1[i] % 2 == 0:
+        sum += list1[i]
+    i += 1
+# sum = 4 + 10 + 6 = 20</code></pre>
+<h3>The % sign (remainder)</h3>
+<p><code>%</code> gives the <b>remainder</b> after dividing. <code>7 % 2</code> is 1, because 7 ÷ 2 = 3 remainder <b>1</b>.</p>
+<ul><li><code>num % 2 == 0</code> → the number is <b>even</b></li><li><code>num % 2 == 1</code> → the number is <b>odd</b></li></ul>
+<h3>Counting</h3>
+<p>Counting is almost the same, but we add <b>1</b> each time instead of the number itself:</p>
+<pre class="code"><code>list1 = [2, 9, 5, 6, 11]
+count = 0
+i = 0
+while i &lt; len(list1):
+    if list1[i] &gt; 5:
+        count += 1
+    i += 1
+# count = 3 (9, 6 and 11)</code></pre>
+<div class="tbl"><table><tr><th></th><th>Conditional sum</th><th>Counting</th></tr><tr><td>Start value</td><td>0</td><td>0</td></tr><tr><td>When the condition is true</td><td>add the <b>item</b></td><td>add <b>1</b></td></tr><tr><td>Answer for <code>[4, 7, 10]</code>, &quot;even&quot;</td><td>14</td><td>2</td></tr></table></div>
+<h3>Three kinds of variables</h3>
+<div class="tbl"><table><tr><th>Variable in our game</th><th>Where it was created</th><th>Who can use it</th></tr><tr><td><code>bulletNumber</code></td><td>on the stage</td><td><b>everyone</b> (global)</td></tr><tr><td><code>whoAmI</code></td><td>in the Enemy actor</td><td>only the Enemy and its clones; each clone has its own copy (local)</td></tr><tr><td><code>life</code></td><td>inside one <code>when cloned</code> event</td><td><b>only inside that event</b></td></tr></table></div>
+<p>If we try to use <code>life</code> in a different <code>when cloned</code> event, we get an error, because it doesn&#x27;t exist there.</p>
+<h3>Why <code>not isClone</code>?</h3>
+<pre class="code"><code>when keyPressed(&quot;space&quot;):
+    if bulletNumber &gt; 0 and not isClone:
+        createClone(self)
+        bulletNumber -= 1</code></pre>
+<p>Clones also hear the space key! Without <code>not isClone</code>, every fireball clone would copy itself too, and soon the screen would be full of fireballs.</p>
+<div class="note"><p><b>Watch out!</b> Conditional sum adds the item, counting adds 1. Read the code carefully to see which one it is.</p></div>
+<p><b>Try it yourself:</b> count the defeated monsters and win after 10.</p>
+<h2>Sessions 7–8 – Flappy Bat</h2>
+<p><b>The game:</b> our version of Flappy Bird. Press space to flap and fly up, gravity pulls the bat down. Fly between the rocks. Every rock you pass gives 1 point. Touch a rock or the edge and it&#x27;s game over.</p>
+<h3>Variables we need</h3>
+<div class="tbl"><table><tr><th>Variable</th><th>What it stores</th></tr><tr><td><code>game</code></td><td><code>True</code> while the game is running (Boolean)</td></tr><tr><td><code>v</code></td><td>the bat&#x27;s speed up or down</td></tr><tr><td><code>score</code></td><td>how many rocks we passed</td></tr><tr><td><code>gameSpeed</code></td><td>how fast the game is (starts at 30, gets smaller)</td></tr></table></div>
+<h3>Our own gravity</h3>
+<p>We don&#x27;t use Scoolcode&#x27;s physics here. We make gravity ourselves with the variable <code>v</code>:</p>
+<pre class="code"><code>when keyPressed(&quot;space&quot;):
+    v = 10                 # flap: jump up fast
+
+while game:                # gravity loop
+    v -= 1                 # speed gets smaller every step
+    y += v                 # move the bat by the speed</code></pre>
+<p>After space, <code>v</code> goes 9, 8, 7… so the bat moves up 9, then 8, then 7 pixels. It slows down, stops at <code>v = 0</code>, and when <code>v</code> becomes negative it falls faster and faster. That&#x27;s what real gravity looks like!</p>
+<p><b>Example:</b> press space, then the loop runs 3 times: <code>y</code> grows by 9 + 8 + 7 = <b>24</b>.</p>
+<h3>Rocks, clones and points</h3>
+<ul><li>The <b>Speleothem</b> (rock) actor makes one clone: the original slides along the top, the clone along the bottom.</li><li><code>glideSecondsTo(gameSpeed / 10, -320, y)</code> slides a rock to the left side. With <code>gameSpeed = 30</code> this takes 3 seconds.</li><li>When the original rock reaches the left and the game is still on, <code>score += 1</code>.</li><li>Then the rock jumps back to the right at a random height with <code>randrange(...)</code>.</li></ul>
+<h3>Game over with a signal</h3>
+<p>The bat checks all the time whether it touches the edge or a rock. If it does, it sends <code>broadcast(&quot;gameOver&quot;)</code> and sets <code>game = False</code>. The rocks hide and the &quot;Game Over&quot; text appears when they receive the signal.</p>
+<h3>Parallax background</h3>
+<p>A <b>parallax</b> background has layers (sky, moon, trees) that move at different speeds. That makes the world look deep, like looking out of a car window.</p>
+<h3>Making the game faster</h3>
+<p>Every 5 seconds <code>gameSpeed</code> goes down by 1 (until 5). A smaller <code>gameSpeed</code> means shorter waits and shorter glides, so everything gets faster:</p>
+<pre class="code"><code>while game and gameSpeed &gt; 5:
+    wait(5)
+    gameSpeed -= 1</code></pre>
+<div class="note"><p><b>Watch out!</b> In the gravity loop, <code>v</code> changes <b>before</b> <code>y</code>. So the first step moves the bat by 9, not 10.</p></div>
+<p><b>Try it yourself:</b> add fruits that give extra points, or a witch that slows the game down.</p>
+<h2>Cheat sheet: the programming theorems</h2>
+<p>All the theorems use the same loop. Only the start value and the line inside the <code>if</code> change.</p>
+<div class="tbl"><table><tr><th>Theorem</th><th>Start value</th><th>Inside the loop</th><th>Example <code>[4, 7, 10]</code></th></tr><tr><td>Sum</td><td><code>result = 0</code></td><td><code>result += item</code></td><td>21</td></tr><tr><td>Conditional sum</td><td><code>result = 0</code></td><td><code>if condition: result += item</code></td><td>even only: 14</td></tr><tr><td>Counting</td><td><code>count = 0</code></td><td><code>if condition: count += 1</code></td><td>even only: 2</td></tr><tr><td>Minimum</td><td><code>mymin = list[0]</code></td><td><code>if item &lt; mymin: mymin = item</code></td><td>4</td></tr><tr><td>Maximum</td><td><code>mymax = list[0]</code></td><td><code>if item &gt; mymax: mymax = item</code></td><td>10</td></tr><tr><td>Average</td><td>sum, then</td><td><code>sum / len(list)</code></td><td>21 ÷ 3 = 7</td></tr></table></div>
+<p>The loop they all share:</p>
+<pre class="code"><code>i = 0
+while i &lt; len(myList):
+    # do something with myList[i]
+    i += 1</code></pre>
+<p><b>Not</b> theorems: <code>Clone</code>, <code>Delete</code>, <code>pop</code>, <code>append</code>. These are commands, not algorithms.</p>
+<h2>Practice questions</h2>
+<p>Choose one answer for each question. Write your answers on paper, then check them in the last section.</p>
+<h3>Part 1: Basics, lists, physics and sum (questions 1–25)</h3>
+<p><b>1.</b> An algorithm is…</p>
+<ul><li>A) …a programming method.</li><li>B) …declaring new variables in the program.</li><li>C) …a procedure to be followed in order to achieve specific results.</li><li>D) …detecting program errors.</li></ul>
+<p><b>2.</b> A loop is…</p>
+<ul><li>A) …repeating a series of instructions while a specific condition is met.</li><li>B) …a logical operator.</li><li>C) …a group of related data values.</li><li>D) …a module that adds extra options to a program.</li></ul>
+<p><b>3.</b> Which one is NOT a logical operator?</p>
+<ul><li>A) AND</li><li>B) BUT</li><li>C) NOT</li><li>D) OR</li></ul>
+<p><b>4.</b> Variables are…</p>
+<ul><li>A) …memory slots with specified names.</li><li>B) …numbers that can be changed.</li><li>C) …the names of the functions in a program.</li><li>D) …the results of logical gates.</li></ul>
+<p><b>5.</b> A function is…</p>
+<ul><li>A) …a positive or negative integer.</li><li>B) …an algorithm to find a specific value in a list.</li><li>C) …an unexpected error with the hardware or software.</li><li>D) …an organised, reusable piece of code that is used to do operations.</li></ul>
+<p><b>6.</b> Which one is NOT a programming theorem?</p>
+<ul><li>A) Sum</li><li>B) Delete</li><li>C) Conditional sum</li><li>D) Minimum selection</li></ul>
+<p><b>7.</b> Which one is NOT a programming theorem?</p>
+<ul><li>A) Minimum selection</li><li>B) Counting</li><li>C) Clone</li><li>D) Sum</li></ul>
+<p><b>8.</b> Which brackets do we use for lists?</p>
+<ul><li>A) <code>( )</code></li><li>B) <code>[ ]</code></li><li>C) <code>{ }</code></li><li>D) <code>&lt; &gt;</code></li></ul>
+<p><b>9.</b> We have a dot at <b>(3, 2)</b> on a coordinate grid. Where is it?</p>
+<ul><li>A) 3 steps right and 2 steps up from the centre</li><li>B) 2 steps right and 3 steps up from the centre</li><li>C) 3 steps right and 2 steps down from the centre</li><li>D) 3 steps left and 2 steps up from the centre</li></ul>
+<p><b>10.</b> What does this program show?</p>
+<pre class="code"><code>myList = [8, 3, 5]
+say(myList[1])</code></pre>
+<ul><li>A) 8</li><li>B) 3</li><li>C) 5</li><li>D) Error</li></ul>
+<p><b>11.</b> What is the first element of the list after this code runs?</p>
+<pre class="code"><code>numberList = [1, 2, 3, 4]
+numberList.pop(0)</code></pre>
+<ul><li>A) 3</li><li>B) 1</li><li>C) The list becomes empty</li><li>D) 2</li></ul>
+<p><b>12.</b> What is <code>len([5, 2, 9])</code>?</p>
+<ul><li>A) 2</li><li>B) 3</li><li>C) 9</li><li>D) 16</li></ul>
+<p><b>13.</b> What is the list after this code runs?</p>
+<pre class="code"><code>myList = [1, 2, 3]
+myList.append(4)</code></pre>
+<ul><li>A) <code>[4, 1, 2, 3]</code></li><li>B) <code>[1, 2, 3, 4]</code></li><li>C) <code>[1, 2, 3]</code></li><li>D) <code>[5, 6, 7]</code></li></ul>
+<p><b>14.</b> In Scoolcode, which clone number does the original actor have?</p>
+<ul><li>A) 0</li><li>B) 1</li><li>C) −1</li><li>D) The same as the last clone</li></ul>
+<p><b>15.</b> A Boolean (logical) variable like <code>canWin</code> can store…</p>
+<ul><li>A) …any number.</li><li>B) …only <code>True</code> or <code>False</code>.</li><li>C) …only text.</li><li>D) …a list.</li></ul>
+<p><b>16.</b> In the number memory game, why do we set <code>opacity = 0</code> while <code>rePosition()</code> places the numbers?</p>
+<ul><li>A) To make the game run faster</li><li>B) So the player can&#x27;t see the numbers jumping around</li><li>C) To delete the clones</li><li>D) To change the costume to a square</li></ul>
+<p><b>17.</b> What happens when <code>physics.isStatic = True</code>?</p>
+<ul><li>A) The actor falls down with gravity</li><li>B) The actor can&#x27;t be pushed and doesn&#x27;t fall</li><li>C) The actor becomes invisible</li><li>D) The actor can&#x27;t be touched by anyone</li></ul>
+<p><b>18.</b> Which command OVERWRITES all previous forces and gives a new starting speed?</p>
+<ul><li>A) <code>physics.applyForce()</code></li><li>B) <code>move()</code></li><li>C) <code>physics.setVelocity()</code></li><li>D) <code>physics.isCollides</code></li></ul>
+<p><b>19.</b> A ball is already moving to the right. We use <code>physics.applyForce()</code> to push it up. What happens?</p>
+<ul><li>A) The ball stops</li><li>B) The ball moves only up</li><li>C) The ball moves up and to the right</li><li>D) The ball moves to the left</li></ul>
+<p><b>20.</b> In the basketball game we throw with <code>physics.setVelocity(distanceTo(Pointer.position) / 2, directionTo(Pointer.position))</code>. What happens if the mouse is far from the ball?</p>
+<ul><li>A) The throw is weaker</li><li>B) The throw is stronger</li><li>C) The throw is always the same</li><li>D) The ball doesn&#x27;t move</li></ul>
+<p><b>21.</b> In the basketball game, why do we wait 0.5 seconds and check the ball&#x27;s position again before saying &quot;I win&quot;?</p>
+<ul><li>A) To make the game slower</li><li>B) To make sure the ball didn&#x27;t bounce out of the basket</li><li>C) To reset the number of tries</li><li>D) To move the basket</li></ul>
+<p><b>22.</b> We run the sum theorem on this list. What do we get?</p>
+<p><code>[3, -1, 7, 0, 5]</code></p>
+<ul><li>A) 15</li><li>B) 16</li><li>C) 7</li><li>D) 14</li></ul>
+<p><b>23.</b> We want to MULTIPLY all the numbers of a list. What should the starting value of the result be?</p>
+<ul><li>A) 0</li><li>B) The last element</li><li>C) 10</li><li>D) 1</li></ul>
+<p><b>24.</b> What is the value of <code>total</code> at the end?</p>
+<pre class="code"><code>myList = [2, 5, 1]
+total = 0
+i = 0
+while i &lt; len(myList):
+    total += myList[i]
+    i += 1</code></pre>
+<ul><li>A) 7</li><li>B) 8</li><li>C) 10</li><li>D) 3</li></ul>
+<p><b>25.</b> Which line does the same as <code>total = total + 5</code>?</p>
+<ul><li>A) <code>total == 5</code></li><li>B) <code>total =+ 5</code></li><li>C) <code>total += 5</code></li><li>D) <code>total + 5</code></li></ul>
+<h3>Part 2: Min, max, average, counting, variables and Flappy Bat (questions 26–50)</h3>
+<p><b>26.</b> In the UFO game, what happens to <code>power</code> when the UFO eats a red snack?</p>
+<ul><li>A) It grows by 0.1</li><li>B) It gets smaller by 0.1</li><li>C) It doesn&#x27;t change</li><li>D) It becomes 0</li></ul>
+<p><b>27.</b> What is the best starting value for the minimum variable?</p>
+<ul><li>A) 0</li><li>B) 100</li><li>C) The first element of the list</li><li>D) The length of the list</li></ul>
+<p><b>28.</b> How many times does the line <code>mymin = mylist[i]</code> run?</p>
+<pre class="code"><code>mylist = [6, 2, 9, 2, 4]
+mymin = mylist[0]
+i = 1
+while i &lt; len(mylist):
+    if mylist[i] &lt; mymin:
+        mymin = mylist[i]
+    i += 1</code></pre>
+<ul><li>A) 1 time</li><li>B) 2 times</li><li>C) 4 times</li><li>D) 5 times</li></ul>
+<p><b>29.</b> What will this program find?</p>
+<pre class="code"><code>num = list1[0]
+i = 1
+while i &lt; len(list1):
+    if list1[i] &gt; num:
+        num = list1[i]
+    i += 1</code></pre>
+<ul><li>A) The minimum</li><li>B) The maximum</li></ul>
+<p><b>30.</b> What is the maximum of this list?</p>
+<p><code>[-7, -3, -12, -5]</code></p>
+<ul><li>A) −12</li><li>B) 0</li><li>C) −7</li><li>D) −3</li></ul>
+<p><b>31.</b> What is the minimum of this list?</p>
+<p><code>[7, 3, 9, 3, 5]</code></p>
+<ul><li>A) 3</li><li>B) 5</li><li>C) 7</li><li>D) 9</li></ul>
+<p><b>32.</b> In <code>findmyminimum()</code>, why does <code>i</code> start at 1 and not 0?</p>
+<ul><li>A) The item at index 0 is already the starting value of <code>mymin</code></li><li>B) Lists start at index 1</li><li>C) To skip the smallest number</li><li>D) Because <code>i = 0</code> gives an error</li></ul>
+<p><b>33.</b> We want to find the tallest student in a line. We compare each student with…</p>
+<ul><li>A) …the first student only.</li><li>B) …the tallest student found so far.</li><li>C) …the next student only.</li><li>D) …the teacher.</li></ul>
+<p><b>34.</b> What is the average of this list?</p>
+<p><code>[2, 4, 6, 8]</code></p>
+<ul><li>A) 20</li><li>B) 4</li><li>C) 5</li><li>D) 8</li></ul>
+<p><b>35.</b> What does this function return if <code>timelist = [1, 2, 2]</code>?</p>
+<pre class="code"><code>def timeAverage():
+    mysum = 0
+    i = 0
+    while i &lt; len(timelist):
+        mysum += timelist[i]
+        i += 1
+    return round(mysum / len(timelist) * 1000) / 1000</code></pre>
+<ul><li>A) 1.666</li><li>B) 1.667</li><li>C) 1.7</li><li>D) 5</li></ul>
+<p><b>36.</b> What does <code>return</code> do in a function?</p>
+<ul><li>A) It prints a value on the screen</li><li>B) It sends a value back to where the function was called</li><li>C) It stops the whole program</li><li>D) It deletes a variable</li></ul>
+<p><b>37.</b> What is the average of this list?</p>
+<p><code>[3, 3, 6]</code></p>
+<ul><li>A) 3</li><li>B) 4</li><li>C) 6</li><li>D) 12</li></ul>
+<p><b>38.</b> What does <code>num % 2 == 0</code> check?</p>
+<ul><li>A) num is even</li><li>B) num is odd</li><li>C) num is bigger than 2</li><li>D) num is divided by 2</li></ul>
+<p><b>39.</b> What is <code>7 % 3</code>?</p>
+<ul><li>A) 1</li><li>B) 2</li><li>C) 2.33</li><li>D) 0</li></ul>
+<p><b>40.</b> What is the value of <code>sum</code> at the end?</p>
+<pre class="code"><code>list1 = [4, 7, 10, 3, 6]
+sum = 0
+i = 0
+while i &lt; len(list1):
+    if list1[i] % 2 == 0:
+        sum += list1[i]
+    i += 1</code></pre>
+<ul><li>A) 30</li><li>B) 3</li><li>C) 10</li><li>D) 20</li></ul>
+<p><b>41.</b> What is the value of <code>count</code> at the end?</p>
+<pre class="code"><code>list1 = [2, 9, 5, 6, 11]
+count = 0
+i = 0
+while i &lt; len(list1):
+    if list1[i] &gt; 5:
+        count += 1
+    i += 1</code></pre>
+<ul><li>A) 3</li><li>B) 4</li><li>C) 26</li><li>D) 2</li></ul>
+<p><b>42.</b> We count the odd numbers in <code>[1, 2, 3, 4, 5]</code> using <code>num % 2 == 1</code>. What is the count?</p>
+<ul><li>A) 2</li><li>B) 3</li><li>C) 5</li><li>D) 9</li></ul>
+<p><b>43.</b> In the monster game, which variable can ALL actors read and change?</p>
+<ul><li>A) <code>bulletNumber</code> (created on the stage)</li><li>B) <code>whoAmI</code> (created in the Enemy actor)</li><li>C) <code>life</code> (created inside &quot;when cloned&quot;)</li><li>D) None of them</li></ul>
+<p><b>44.</b> The <code>life</code> variable was created inside a <code>when cloned</code> event. Where can we use it?</p>
+<ul><li>A) In every actor</li><li>B) In every event of the Enemy actor</li><li>C) Only inside that same event</li><li>D) On the stage only</li></ul>
+<p><b>45.</b> Why do we write <code>not isClone</code> in this condition?</p>
+<pre class="code"><code>when keyPressed(&quot;space&quot;):
+    if bulletNumber &gt; 0 and not isClone:
+        createClone(self)
+        bulletNumber -= 1</code></pre>
+<ul><li>A) So the bullet becomes invisible</li><li>B) So only the original actor makes copies</li><li>C) So the bullets move faster</li><li>D) So the bullet number never changes</li></ul>
+<p><b>46.</b> In Flappy Bat we press space, then the gravity loop runs 3 times. How much did <code>y</code> increase?</p>
+<pre class="code"><code>when keyPressed(&quot;space&quot;):
+    v = 10
+
+# gravity loop
+while game:
+    v -= 1
+    y += v</code></pre>
+<ul><li>A) 30</li><li>B) 27</li><li>C) 24</li><li>D) 3</li></ul>
+<p><b>47.</b> A rock moves with <code>glideSecondsTo(gameSpeed / 10, -320, y)</code>. If <code>gameSpeed = 30</code>, how long does it take to cross the screen?</p>
+<ul><li>A) 30 seconds</li><li>B) 3 seconds</li><li>C) 0.3 seconds</li><li>D) 10 seconds</li></ul>
+<p><b>48.</b> A test has 10 questions. You get 3 points for each correct answer and lose 1 point for each wrong answer. You answer 4 correctly, then make 2 mistakes, then answer 3 correctly, then miss the last one. What is your score?</p>
+<ul><li>A) 18</li><li>B) 19</li><li>C) 21</li><li>D) 15</li></ul>
+<p><b>49.</b> Same test, but now there is a streak bonus: correct answers in a row give 3, 4, 5, 6… points. A wrong answer still loses 1 point and ends the streak. With the same answers as question 48, what is your score?</p>
+<ul><li>A) 27</li><li>B) 28</li><li>C) 24</li><li>D) 30</li></ul>
+<p><b>50.</b> A two-digit number&#x27;s digits multiply to 30. If we swap the digits, the new number is 9 bigger. What is the original number?</p>
+<ul><li>A) 56</li><li>B) 65</li><li>C) 35</li><li>D) 53</li></ul>
+<h2>Answers and explanations</h2>
+<p>Count your correct answers. 45 or more: excellent. 35–44: very good. Under 35: read the chapters again and try once more.</p>
+<div class="tbl"><table><tr><th>#</th><th>Answer</th><th>Why</th></tr><tr><td>1</td><td>C</td><td>An algorithm is a list of steps that leads to a result, like a recipe.</td></tr><tr><td>2</td><td>A</td><td>A loop repeats instructions while a condition is true (<code>while</code>, <code>for</code>).</td></tr><tr><td>3</td><td>B</td><td>The logical operators are AND, OR and NOT. BUT is just an English word.</td></tr><tr><td>4</td><td>A</td><td>A variable is a named place in memory that stores a value.</td></tr><tr><td>5</td><td>D</td><td>A function is a named piece of code we can use again and again.</td></tr><tr><td>6</td><td>B</td><td>Sum, conditional sum and minimum selection are theorems. Delete is not.</td></tr><tr><td>7</td><td>C</td><td><code>Clone</code> is a Scoolcode command to copy an actor, not a theorem.</td></tr><tr><td>8</td><td>B</td><td>Lists use square brackets: <code>[1, 2, 3]</code>.</td></tr><tr><td>9</td><td>A</td><td>The first number (x) is left/right, the second (y) is up/down. Positive means right and up.</td></tr><tr><td>10</td><td>B</td><td>Indexes start at 0, so <code>myList[1]</code> is the second item: 3.</td></tr><tr><td>11</td><td>D</td><td><code>pop(0)</code> removes the 1, so the list becomes <code>[2, 3, 4]</code>.</td></tr><tr><td>12</td><td>B</td><td><code>len()</code> counts the items: 5, 2 and 9 are 3 items.</td></tr><tr><td>13</td><td>B</td><td><code>append()</code> adds the new item to the end.</td></tr><tr><td>14</td><td>A</td><td>The original actor is clone 0. Copies are 1, 2, 3…</td></tr><tr><td>15</td><td>B</td><td>A Boolean can only be <code>True</code> or <code>False</code>.</td></tr><tr><td>16</td><td>B</td><td>With opacity 0 the numbers are invisible while they move into place.</td></tr><tr><td>17</td><td>B</td><td>A static actor stays in place: it can&#x27;t fall and can&#x27;t be pushed.</td></tr><tr><td>18</td><td>C</td><td><code>setVelocity()</code> replaces the old movement. <code>applyForce()</code> only adds to it.</td></tr><tr><td>19</td><td>C</td><td><code>applyForce()</code> adds the new push to the old movement, so they combine.</td></tr><tr><td>20</td><td>B</td><td>The speed is the distance divided by 2, so a bigger distance means a stronger throw.</td></tr><tr><td>21</td><td>B</td><td>The ball can bounce out. If it is still inside after 0.5 seconds, it stays.</td></tr><tr><td>22</td><td>D</td><td>3 + (−1) + 7 + 0 + 5 = 14. Adding a negative number makes the sum smaller.</td></tr><tr><td>23</td><td>D</td><td>For multiplying we start at 1, because anything times 0 is 0.</td></tr><tr><td>24</td><td>B</td><td>0 + 2 + 5 + 1 = 8.</td></tr><tr><td>25</td><td>C</td><td><code>total += 5</code> is the short form of <code>total = total + 5</code>.</td></tr><tr><td>26</td><td>B</td><td>Red snacks run <code>power -= 0.1</code>, so the tail gets shorter.</td></tr><tr><td>27</td><td>C</td><td>Start with the first item. If you start with 0, the list <code>[5, 8, 3]</code> would give 0, which isn&#x27;t even in the list.</td></tr><tr><td>28</td><td>A</td><td>2 &lt; 6 is true (mymin becomes 2). 9 &lt; 2, 2 &lt; 2 and 4 &lt; 2 are false. Equal is not smaller!</td></tr><tr><td>29</td><td>B</td><td>The condition is <code>&gt;</code>: every bigger number becomes the new <code>num</code>, so it finds the maximum.</td></tr><tr><td>30</td><td>D</td><td>With negative numbers, the one closest to 0 is the biggest: −3.</td></tr><tr><td>31</td><td>A</td><td>3 is the smallest. It appears twice, but the minimum is still 3.</td></tr><tr><td>32</td><td>A</td><td>Index 0 is already in <code>mymin</code>. Comparing it with itself is not needed.</td></tr><tr><td>33</td><td>B</td><td>Each new student is compared with the tallest found so far, just like the minimum/maximum loop.</td></tr><tr><td>34</td><td>C</td><td>(2 + 4 + 6 + 8) ÷ 4 = 20 ÷ 4 = 5.</td></tr><tr><td>35</td><td>B</td><td>Sum = 5, 5 ÷ 3 = 1.6666…, ×1000 = 1666.67, round = 1667, ÷1000 = 1.667.</td></tr><tr><td>36</td><td>B</td><td><code>return</code> sends the answer back to the place where the function was called.</td></tr><tr><td>37</td><td>B</td><td>(3 + 3 + 6) ÷ 3 = 12 ÷ 3 = 4.</td></tr><tr><td>38</td><td>A</td><td><code>%</code> gives the remainder. Remainder 0 when dividing by 2 means even.</td></tr><tr><td>39</td><td>A</td><td>7 ÷ 3 = 2 remainder 1.</td></tr><tr><td>40</td><td>D</td><td>Only even numbers are added: 4 + 10 + 6 = 20. (30 is all numbers, 3 is how many even numbers.)</td></tr><tr><td>41</td><td>A</td><td>Counting adds 1 each time: 9, 6 and 11 are bigger than 5. 5 is not bigger than 5.</td></tr><tr><td>42</td><td>B</td><td>The odd numbers are 1, 3 and 5. (9 would be their sum.)</td></tr><tr><td>43</td><td>A</td><td>Variables made on the stage are global: every actor can use them.</td></tr><tr><td>44</td><td>C</td><td>A variable made inside an event exists only in that event.</td></tr><tr><td>45</td><td>B</td><td>Clones also hear the space key. Without <code>not isClone</code>, every clone would copy itself too.</td></tr><tr><td>46</td><td>C</td><td><code>v</code> changes first: 9, then 8, then 7. 9 + 8 + 7 = 24.</td></tr><tr><td>47</td><td>B</td><td>30 ÷ 10 = 3 seconds.</td></tr><tr><td>48</td><td>A</td><td>4×3 = 12, −2 = 10, + 3×3 = 19, −1 = 18.</td></tr><tr><td>49</td><td>A</td><td>3+4+5+6 = 18, −2 = 16, then a new streak 3+4+5 = 12 → 28, −1 = 27.</td></tr><tr><td>50</td><td>A</td><td>5 × 6 = 30, and 65 − 56 = 9.</td></tr></table></div></article></div></section>
+  <section class="view" id="v-book2"><div class="jump" id="jump2"></div><div class="book"><aside class="toc" id="toc2"></aside><article class="content" id="c2"><h1>📗 Book 2 · Sessions 9–16</h1><p>This book covers the main ideas of Sessions 9–16 of Mix Advanced: stacks, swapping, searching and sorting, plus the Dino run game. It ends with 50 practice questions and their answers.</p>
+<h2>How to use this book</h2>
+<p>Each chapter is one session. It gives the game in one line, the <b>key ideas</b>, one short piece of our real code and a <b>Watch out!</b> box with the most common mistake. Read a chapter after its lesson. When you finish the book, answer the practice questions on paper first, then check the answers at the end.</p>
+<h2>Session 9 – Stacks and swapping: the yacht puzzle</h2>
+<p><b>The game:</b> 9 yachts are in the bottom row. Move the yachts of the top row between 3 boat lines until both rows match.</p>
+<h3>Key ideas</h3>
+<ul><li>A <b>stack</b> is a list where we can only move the <b>last</b> item. We can still read every item.</li><li>In our game each boat line is a stack: <code>alist</code>, <code>blist</code>, <code>clist</code>, with at most 5 yachts each.</li><li>The last item of a list is <code>myList[len(myList) - 1]</code>, because indexes start at 0.</li><li><code>append(x)</code> puts an item on top of the stack, and <code>pop(len(myList) - 1)</code> takes the top one off.</li></ul>
+<h3>Swapping two values with <code>temp</code></h3>
+<p>Think of three glasses: water, juice and an empty one. To swap water and juice, you need the empty glass. In code the empty glass is the variable <code>temp</code>:</p>
+<pre class="code"><code>temp = p[rand]       # 1. pour the first value into the empty glass
+p[rand] = p[rand2]   # 2. move the second value into the first place
+p[rand2] = temp      # 3. pour the saved value into the second place</code></pre>
+<p>Our <code>swap(p)</code> function does this 10 times with random places, so the bottom row gets mixed.</p>
+<h3>Functions with parameters and return</h3>
+<ul><li><b>Parameters</b> are the values a function receives in its brackets: <code>moving(prev, next, f, t)</code>.</li><li><code>getpoint(p, q, listname)</code> <b>returns</b> 1 when two yachts have the same costume, else 0. We add them up: <code>good += getpoint(...)</code>. When <code>good == 9</code>, we win.</li></ul>
+<div class="note"><p><b>Watch out!</b> Without <code>temp</code>, <code>a = b</code> then <code>b = a</code> gives both variables the same value. The first value is lost.</p></div>
+<h2>Session 10 – Linear search with functions: the number counter</h2>
+<p><b>The game:</b> press space and 40 random numbers (1–9) appear. Ask how many times a number appears, how many are even, or what the average is.</p>
+<h3>Key ideas</h3>
+<ul><li><b>Linear search</b> starts at the beginning of the list and checks the items one by one.</li><li>It stops when it finds the first item it is looking for, or when the list ends.</li><li>For a search we need a Boolean (<code>found = False</code> at the start) and an index <code>i</code>. The loop runs <b>while</b> the item is not found <b>and</b> items are left.</li><li>Each job is its own function: <code>numberOf(num)</code>, <code>evenNumbers()</code> and <code>avgOfNumbers()</code>. Every one goes through the list and <code>return</code>s an answer.</li></ul>
+<pre class="code"><code>def numberOf(num):
+    number_of = 0
+    my_index = 0
+    while my_index &lt; len(my_list):
+        if my_list[my_index] == num:   # == compares, = gives a value
+            number_of += 1
+        my_index += 1
+    return number_of</code></pre>
+<ul><li><code>ask(...)</code> always gives back <b>text</b>. <code>number(ask(...))</code> turns the answer into a number we can compare.</li></ul>
+<div class="note"><p><b>Watch out!</b> <code>==</code> checks if two values are equal. <code>=</code> puts a value into a variable.</p></div>
+<h2>Session 11 – Drag and drop: the potion cauldron</h2>
+<p><b>The game:</b> 15 potions appear. Click a potion to pick it up and drop it into the cauldron. The cauldron only takes the colour it asks for.</p>
+<h3>Key ideas</h3>
+<ul><li><b>Drag and drop</b> means: click once to pick up, the item follows the mouse, click again to drop it.</li><li><code>my_list</code> remembers for every clone whether it is being dragged (<code>True</code>) or not (<code>False</code>).</li><li>We add one extra <code>False</code> for index 0 (the original actor). Then clone 1 uses <code>my_list[1]</code>, clone 2 uses <code>my_list[2]</code>, and so on. 15 clones + 1 = 16 items.</li><li><code>not</code> turns <code>True</code> into <code>False</code> and <code>False</code> into <code>True</code>. One line does pick-up <b>and</b> drop:</li></ul>
+<pre class="code"><code>when clicked:
+    my_list[cloneId] = not my_list[cloneId]
+
+# in the clone&#x27;s forever loop
+if my_list[cloneId]:
+    goTo(Pointer)      # follow the mouse</code></pre>
+<ul><li>The cauldron counts the potions of each colour with <code>yellow</code>, <code>green</code> and <code>red</code>. A right potion runs <code>yellow -= 1</code> and is deleted. A wrong one jumps away and its value goes back to <code>False</code>.</li></ul>
+<div class="note"><p><b>Watch out!</b> Without the extra item for index 0, clone 15 would look for <code>my_list[15]</code>, which does not exist.</p></div>
+<h2>Session 12 – Sorting into groups: grandma’s gifts</h2>
+<p><b>The game:</b> 30 gifts in 3 colours lie around the room. Click grandma and she piles them up by colour.</p>
+<h3>Key ideas</h3>
+<ul><li><b>Sorting into groups</b> (categorising) puts items with the same property into the same list.</li><li>We need one list per group, plus the original list. 3 colours = <code>list1</code>, <code>list2</code>, <code>list3</code> + <code>lista</code> = 4 lists.</li><li>We go through <code>lista</code> with a loop and check one <code>if</code> per group:</li></ul>
+<pre class="code"><code>i = 0
+while i &lt; len(lista):
+    if lista[i].costumeId == 1:
+        list1.append(lista[i])
+    if lista[i].costumeId == 2:
+        list2.append(lista[i])
+    if lista[i].costumeId == 3:
+        list3.append(lista[i])
+    i += 1</code></pre>
+<ul><li>A list can hold <b>actors</b>, not only numbers. <code>lista[i].costumeId</code> reads the costume of that clone.</li><li><code>if cloneId == 0:</code> makes sure only the original creates clones.</li><li>One function, <code>GiftPack(gList, xpoz)</code>, piles up any list. We call it 3 times with a different list and x position.</li></ul>
+<div class="note"><p><b>Watch out!</b> Empty the 3 group lists before you sort again, or the gifts are added twice.</p></div>
+<h2>Session 13 – Exchange (swap) sort: candies and the lottery</h2>
+<p><b>The games:</b> 6 candies of random sizes line up from smallest to biggest. Then a lottery game draws numbers, sorts them and counts your hits.</p>
+<h3>Key ideas</h3>
+<ul><li><b>Exchange sort</b> compares each item with <b>every item after it</b>. If the later one is smaller, they swap.</li><li>It needs <b>two nested loops</b>. The outer one stops one item before the end, because the last item has nothing after it. The inner one starts at <code>i + 1</code>.</li></ul>
+<pre class="code"><code>def listSort(list1):
+    i = 0
+    while i &lt; len(list1) - 1:        # every item except the last
+        j = i + 1                    # every item after it
+        while j &lt; len(list1):
+            if list1[j] &lt; list1[i]:
+                listSwap(list1, i, j)
+            j += 1
+        i += 1</code></pre>
+<ul><li><code>listSwap(list2, ii, jj)</code> is our <code>temp</code> swap from Session 9, inside a function.</li><li><code>in</code> checks whether a value is in a list: <code>5 in [3, 5, 8]</code> is <code>True</code>.</li><li>The lottery uses <code>while item in lottery:</code> to draw again until the number is new, so no number repeats.</li><li>To count hits we check each of our numbers: <code>if numbers[i] in lottery: result += 1</code>. That’s a conditional count.</li></ul>
+<div class="note"><p><b>Watch out!</b> Exchange sort compares <code>i</code> with <b>all</b> later items. Bubble sort (next session) compares only <b>neighbours</b>.</p></div>
+<h2>Session 14 – Bubble sort: the ABC letters</h2>
+<p><b>The game:</b> mix the 26 letters by clicking two letters to swap them. Click the cannon and bubble sort puts them back in ABC order.</p>
+<h3>Key ideas</h3>
+<ul><li><b>Bubble sort</b> compares each item with the <b>next one</b> (<code>i</code> and <code>i + 1</code>). If they are in the wrong order, they swap.</li><li>After the first pass, the biggest item has “bubbled” to the end. After the second pass, the second biggest is in place, and so on.</li><li>So every pass can be one step shorter: <code>run</code> starts at 25 and goes down by 1.</li><li>Bubble sort is easy to understand but slow, so it’s mostly used for teaching.</li></ul>
+<pre class="code"><code>run = 25
+for j in range(26):
+    for i in range(1, run + 1):
+        checks += 1
+        if list1[i].costumeId &gt; list1[i + 1].costumeId:
+            temp = list1[i]
+            list1[i] = list1[i + 1]
+            list1[i + 1] = temp
+            swaps += 1
+    run -= 1</code></pre>
+<p><b>Example, first pass on </b><b><code>[4, 1, 3, 2]</code></b><b>:</b> 4↔1 → <code>[1, 4, 3, 2]</code>, 4↔3 → <code>[1, 3, 4, 2]</code>, 4↔2 → <code>[1, 3, 2, 4]</code>. 3 swaps, and 4 is now in its place.</p>
+<ul><li><code>checks</code> counts the comparisons and <code>swaps</code> counts the exchanges.</li><li><code>searchI(clone)</code> is a linear search that returns the index of the clicked letter in <code>list1</code>.</li><li><code>list1</code> starts with a <code>0</code>, so the letter indexes start at 1, the same as the clone ids.</li></ul>
+<div class="note"><p><b>Watch out!</b> A comparison doesn’t always mean a swap. Items already in order are checked but not swapped.</p></div>
+<h2>Sessions 15–16 – Dino run: parallax, monitors and events</h2>
+<p><b>The game:</b> our version of Chrome’s “no internet” game. Jump over monsters and slide under them with the up and down arrows. You can’t win, you can only run further.</p>
+<h3>Key ideas</h3>
+<ul><li><b>Events run in an order:</b> <code>when setup</code> runs <b>before</b> <code>when started</code>. We use it for settings that must be ready first.</li><li><b>Parallax backdrop:</b> layers move at different speeds, so the world looks deep. <code>Underworld.move(-2 - speed)</code> moves it faster as <code>speed</code> grows.</li><li><b>Speed up over time:</b> every 4 seconds <code>speed += 1</code>.</li><li><b>Monitor:</b> a box on the stage that shows a text and a variable’s value. We can set its colours, size and position, and delete it.</li></ul>
+<pre class="code"><code>dist = createMonitor(&quot;👣&quot;, ref distance)
+dist.background = &quot;#2db82d&quot;
+dist.fontSize = 20</code></pre>
+<ul><li><b>Boolean flags:</b> <code>isGameOn</code> stops all the loops at the end. <code>canJump</code> is <code>False</code> while the dino is in the air, so you can’t jump twice.</li><li><b>Functions for animations:</b> <code>jump()</code> and <code>slide()</code> each move the dino and change its costumes. The key events just call them.</li><li><b>Clones as obstacles:</b> the Monster actor makes clones of the monster or the cactus every 1.2–2.5 seconds. A clone that touches the dino sends the <code>end</code> signal.</li></ul>
+<div class="note"><p><b>Watch out!</b> Set <code>canJump = False</code> <b>before</b> you call <code>jump()</code>, and back to <code>True</code> after it. Otherwise pressing the key again during the jump starts a second jump.</p></div>
+<h2>Cheat sheet</h2>
+<div class="tbl"><table><tr><th>Idea</th><th>What it does</th><th>The key line</th></tr><tr><td>Stack</td><td>Only the last item can move</td><td><code>myList[len(myList) - 1]</code></td></tr><tr><td>Swap</td><td>Exchanges two values without losing one</td><td><code>temp = a</code>, <code>a = b</code>, <code>b = temp</code></td></tr><tr><td>Linear search</td><td>Checks items from the start until it finds one</td><td><code>while not found and i &lt; len(myList)</code></td></tr><tr><td>Sorting into groups</td><td>Puts items with the same property in the same list</td><td><code>if item.costumeId == 1: list1.append(item)</code></td></tr><tr><td>Exchange sort</td><td>Compares each item with every later item</td><td>inner loop starts at <code>j = i + 1</code></td></tr><tr><td>Bubble sort</td><td>Compares neighbours; the biggest moves to the end</td><td><code>if myList[i] &gt; myList[i + 1]: swap</code></td></tr><tr><td>Drag and drop</td><td>Click to pick up, click again to drop</td><td><code>my_list[cloneId] = not my_list[cloneId]</code></td></tr><tr><td>Monitor</td><td>Shows a text and a variable on the stage</td><td><code>createMonitor(&quot;👣&quot;, ref distance)</code></td></tr></table></div>
+<p><b>Useful words:</b> <code>==</code> compares and <code>=</code> gives a value. <code>not</code> flips <code>True</code>/<code>False</code>. <code>in</code> checks if a value is in a list. <code>return</code> sends a value back from a function. <code>number(ask(...))</code> turns the typed text into a number. <code>Ball.getClone(3)</code> is clone number 3 of the Ball actor.</p>
+<h2>Practice questions</h2>
+<p>Choose one answer for each question. Write your answers on paper, then check them in the last section.</p>
+<h3>Part 1: Stacks, swapping, functions and search (questions 1–20)</h3>
+<p><b>1.</b> What is a <b>stack</b>?</p>
+<ul><li>A) A list where we can only move the last item</li><li>B) A list that is always sorted</li><li>C) A list that can hold only 5 items</li><li>D) A list of actors only</li></ul>
+<p><b>2.</b> The boat line <code>alist</code> holds a blue, a green and a red yacht, in this order. We move one yacht from <code>alist</code>. Which one moves?</p>
+<ul><li>A) The blue one (first)</li><li>B) The green one</li><li>C) The red one (last)</li><li>D) A random one</li></ul>
+<p><b>3.</b> How can we reach the last element of a list called <code>myList</code>?</p>
+<ul><li>A) <code>myList[last]</code></li><li>B) <code>myList[len(myList)]</code></li><li>C) <code>myList[len(myList) - 1]</code></li><li>D) <code>myList.removeAt(0)</code></li></ul>
+<p><b>4.</b> What are <code>a</code> and <code>b</code> after this code runs?</p>
+<pre class="code"><code>a = 3
+b = 7
+temp = a
+a = b
+b = temp</code></pre>
+<ul><li>A) <code>a = 7</code>, <code>b = 3</code></li><li>B) <code>a = 3</code>, <code>b = 7</code></li><li>C) <code>a = 7</code>, <code>b = 7</code></li><li>D) <code>a = 3</code>, <code>b = 3</code></li></ul>
+<p><b>5.</b> What are <code>a</code> and <code>b</code> after this code runs?</p>
+<pre class="code"><code>a = 3
+b = 7
+a = b
+b = a</code></pre>
+<ul><li>A) <code>a = 7</code>, <code>b = 3</code></li><li>B) <code>a = 7</code>, <code>b = 7</code></li><li>C) <code>a = 3</code>, <code>b = 3</code></li><li>D) <code>a = 3</code>, <code>b = 7</code></li></ul>
+<p><b>6.</b> Why do we need the <code>temp</code> variable when we swap two values?</p>
+<ul><li>A) To make the program faster</li><li>B) To count the swaps</li><li>C) To save the first value so it isn’t lost</li><li>D) Because lists need it</li></ul>
+<p><b>7.</b> What will the actor say?</p>
+<pre class="code"><code>def something(number1):
+    return number1 * 3 - 2
+
+when started:
+    say(something(4))</code></pre>
+<ul><li>A) 12</li><li>B) 14</li><li>C) 4</li><li>D) 10</li></ul>
+<p><b>8.</b> What does this function return for an actor whose <code>costumeId</code> is 2?</p>
+<pre class="code"><code>def check():
+    if costumeId &gt; 3:
+        return 5
+    else:
+        return 0</code></pre>
+<ul><li>A) 5</li><li>B) 0</li><li>C) The function won’t run</li><li>D) We get an error</li></ul>
+<p><b>9.</b> In the yacht game, <code>good += getpoint(...)</code> runs for every yacht. When do we win?</p>
+<ul><li>A) When <code>good == 1</code></li><li>B) When <code>good == 3</code></li><li>C) When <code>good == 9</code></li><li>D) When <code>good == 0</code></li></ul>
+<p><b>10.</b> In <code>moving(prev, next, f, t)</code>, the condition contains <code>len(next) &lt; 5</code>. What does it check?</p>
+<ul><li>A) The target boat line still has room</li><li>B) The first boat line is empty</li><li>C) The yacht is red</li><li>D) The game has 5 rounds</li></ul>
+<p><b>11.</b> How does linear search find the right element in a list?</p>
+<ul><li>A) It starts from the beginning and checks each item</li><li>B) It checks random items</li><li>C) It starts in the middle</li><li>D) It sorts the list first</li></ul>
+<p><b>12.</b> When does linear search stop?</p>
+<ul><li>A) After checking exactly half of the list</li><li>B) Only at the end of the list</li><li>C) After 10 steps</li><li>D) When it finds the first matching item or the list ends</li></ul>
+<p><b>13.</b> What does <code>numberOf(3)</code> return if <code>my_list = [3, 5, 3, 9, 3]</code>?</p>
+<pre class="code"><code>def numberOf(num):
+    number_of = 0
+    my_index = 0
+    while my_index &lt; len(my_list):
+        if my_list[my_index] == num:
+            number_of += 1
+        my_index += 1
+    return number_of</code></pre>
+<ul><li>A) 1</li><li>B) 3</li><li>C) 9</li><li>D) 5</li></ul>
+<p><b>14.</b> What does <code>evenNumbers()</code> return if <code>my_list = [2, 7, 4, 9, 6]</code>?</p>
+<pre class="code"><code>def evenNumbers():
+    number_of = 0
+    my_index = 0
+    while my_index &lt; len(my_list):
+        if my_list[my_index] % 2 == 0:
+            number_of += 1
+        my_index += 1
+    return number_of</code></pre>
+<ul><li>A) 12</li><li>B) 2</li><li>C) 5</li><li>D) 3</li></ul>
+<p><b>15.</b> What does <code>avgOfNumbers()</code> return if <code>my_list = [2, 4, 9]</code>?</p>
+<ul><li>A) 15</li><li>B) 5</li><li>C) 3</li><li>D) 9</li></ul>
+<p><b>16.</b> How can we compare two variables?</p>
+<ul><li>A) <code>variable1 ?= variable2</code></li><li>B) <code>variable1 = variable2</code></li><li>C) <code>variable1 == variable2</code></li><li>D) <code>variable1 not= variable2</code></li></ul>
+<p><b>17.</b> Why do we write <code>number(ask(...))</code> instead of just <code>ask(...)</code>?</p>
+<ul><li>A) To make the question longer</li><li>B) To ask the question twice</li><li>C) <code>ask</code> doesn’t work without it</li><li>D) <code>ask</code> gives back text, and <code>number</code> turns it into a number</li></ul>
+<p><b>18.</b> <code>list1 = [0, &quot;A&quot;, &quot;B&quot;, &quot;C&quot;]</code>. What does <code>searchI(&quot;C&quot;)</code> return?</p>
+<pre class="code"><code>def searchI(cloneThis):
+    ind = 1
+    while cloneThis != list1[ind]:
+        ind += 1
+    return ind</code></pre>
+<ul><li>A) 2</li><li>B) 4</li><li>C) 3</li><li>D) 0</li></ul>
+<p><b>19.</b> What do we use to negate (flip) a condition?</p>
+<ul><li>A) <code>!</code></li><li>B) <code>&lt;&gt;</code></li><li>C) <code>not</code></li><li>D) <code>!!</code></li></ul>
+<p><b>20.</b> <code>my_list[5]</code> is <code>False</code>. What is it after this line?</p>
+<pre class="code"><code>my_list[5] = not my_list[5]</code></pre>
+<ul><li>A) <code>True</code></li><li>B) <code>False</code></li><li>C) 5</li><li>D) An error</li></ul>
+<h3>Part 2: Drag and drop, sorting and Dino run (questions 21–40)</h3>
+<p><b>21.</b> In the potion game, why do we <code>append(False)</code> once <b>before</b> creating the 15 clones?</p>
+<ul><li>A) To make the list shorter</li><li>B) To delete the original actor</li><li>C) To make a potion yellow</li><li>D) So index 0 belongs to the original and clone ids match the indexes</li></ul>
+<p><b>22.</b> Which command makes a dragged potion follow the mouse?</p>
+<ul><li>A) <code>goTo(Pointer)</code></li><li>B) <code>setPosition(0, 0)</code></li><li>C) <code>move(10)</code></li><li>D) <code>show()</code></li></ul>
+<p><b>23.</b> How do we refer to the third clone of the “Ball” actor?</p>
+<ul><li>A) <code>Ball(clone, 3)</code></li><li>B) <code>getClone(Ball, 3)</code></li><li>C) <code>Ball.getClone(3)</code></li><li>D) <code>Ball.Clone(3)</code></li></ul>
+<p><b>24.</b> We sort 30 gifts of 3 colours into groups. How many lists do we need in total?</p>
+<ul><li>A) 1</li><li>B) 3</li><li>C) 30</li><li>D) 4</li></ul>
+<p><b>25.</b> The gifts in <code>lista</code> have these costume ids: <code>[1, 3, 2, 2, 1, 3, 2]</code>. After sorting into groups, how many gifts are in <code>list2</code>?</p>
+<ul><li>A) 2</li><li>B) 3</li><li>C) 7</li><li>D) 1</li></ul>
+<p><b>26.</b> Why do we write <code>if cloneId == 0:</code> before creating the gift clones?</p>
+<ul><li>A) So only the original actor creates clones</li><li>B) So the clones become invisible</li><li>C) To sort the gifts</li><li>D) To count the gifts</li></ul>
+<p><b>27.</b> In exchange (swap) sort, each item is compared with…</p>
+<ul><li>A) …only the next item.</li><li>B) …every item after it.</li><li>C) …only the first item.</li><li>D) …a random item.</li></ul>
+<p><b>28.</b> In exchange sort, where does the inner loop variable <code>j</code> start?</p>
+<ul><li>A) At 0</li><li>B) At 1</li><li>C) At <code>len(list1)</code></li><li>D) At <code>i + 1</code></li></ul>
+<p><b>29.</b> Why does the outer loop of exchange sort use <code>while i &lt; len(list1) - 1</code>?</p>
+<ul><li>A) Because lists start at 1</li><li>B) To skip the first item</li><li>C) The last item has nothing after it to compare with</li><li>D) To make it slower</li></ul>
+<p><b>30.</b> What sorting algorithm compares neighbours and moves the biggest item to the end?</p>
+<ul><li>A) Linear search</li><li>B) Bubble sort</li><li>C) Exchange sort</li><li>D) Sorting into groups</li></ul>
+<p><b>31.</b> We run the first pass of bubble sort on <code>[4, 1, 3, 2]</code>. What is the list after this pass?</p>
+<ul><li>A) <code>[1, 2, 3, 4]</code></li><li>B) <code>[1, 4, 3, 2]</code></li><li>C) <code>[1, 3, 2, 4]</code></li><li>D) <code>[4, 3, 2, 1]</code></li></ul>
+<p><b>32.</b> How many swaps happen in that first pass on <code>[4, 1, 3, 2]</code>?</p>
+<ul><li>A) 3</li><li>B) 1</li><li>C) 2</li><li>D) 4</li></ul>
+<p><b>33.</b> In our bubble sort, why does <code>run</code> get smaller by 1 after every pass?</p>
+<ul><li>A) To count the swaps</li><li>B) To shuffle the letters</li><li>C) Because of an error</li><li>D) The last items are already in place, so we don’t check them again</li></ul>
+<p><b>34.</b> A bubble sort makes a comparison. Does every comparison end with a swap?</p>
+<ul><li>A) Yes, always</li><li>B) No, only when the two items are in the wrong order</li></ul>
+<p><b>35.</b> In the lottery, why do we use <code>while item in lottery:</code> when we draw a number?</p>
+<ul><li>A) To sort the numbers</li><li>B) To count the hits</li><li>C) To stop the game</li><li>D) To draw again until the number is not already in the list</li></ul>
+<p><b>36.</b> Your numbers are <code>[5, 12, 30, 41, 77]</code> and the lottery is <code>[3, 12, 41, 60, 77]</code>. What is <code>result</code>?</p>
+<pre class="code"><code>result = 0
+for i in range(5):
+    if numbers[i] in lottery:
+        result += 1</code></pre>
+<ul><li>A) 2</li><li>B) 5</li><li>C) 3</li><li>D) 4</li></ul>
+<p><b>37.</b> Which event runs <b>first</b> in the Dino run game?</p>
+<ul><li>A) <code>when setup</code></li><li>B) <code>when started</code></li><li>C) <code>when signalReceived(&quot;start&quot;)</code></li><li>D) <code>when keyPressed(&quot;up arrow&quot;)</code></li></ul>
+<p><b>38.</b> What does <code>createMonitor(&quot;👣&quot;, ref distance)</code> do?</p>
+<ul><li>A) Deletes the distance variable</li><li>B) Makes the dino run</li><li>C) Moves the backdrop</li><li>D) Shows a box on the stage with a text and the value of <code>distance</code></li></ul>
+<p><b>39.</b> The backdrop moves with <code>Underworld.move(-2 - speed)</code> and <code>speed</code> grows every 4 seconds. What happens?</p>
+<ul><li>A) The backdrop slows down</li><li>B) The backdrop stops</li><li>C) The backdrop moves faster and faster</li><li>D) The backdrop moves to the right</li></ul>
+<p><b>40.</b> Why is <code>canJump</code> set to <code>False</code> while the dino jumps?</p>
+<ul><li>A) So the dino can’t start a second jump in the air</li><li>B) To end the game</li><li>C) To make the dino invisible</li><li>D) To count the jumps</li></ul>
+<h3>Part 3: Exam practice (questions 41–50)</h3>
+<p>These questions are in the style of the Logiscool Visual and Text Programming exam.</p>
+<p><b>41.</b> Which is the correct code form for this block code?</p>
+<div class="note"><p><b>When Started</b> → <b>get each item of</b> <code>range 2 to 10</code> <b>as i</b></p></div>
+<ul><li>A) <code>when started:</code> / <code>for:</code> / <code>pass</code></li><li>B) <code>when started:</code> / <code>for i in range(2, 10):</code> / <code>pass</code></li><li>C) <code>when started:</code> / <code>for i in range(10):</code> / <code>pass</code></li><li>D) <code>when started</code> / <code>while i in range(2, 10):</code> / <code>pass</code></li></ul>
+<p><b>42.</b> What will the actor say?</p>
+<pre class="code"><code>when started:
+    a = 5
+    b = 3
+    c = 3
+    if b &lt; c and a &gt; b:
+        c = a + b
+    else:
+        if a &lt; b:
+            a = b + 1
+        else:
+            c = a - b
+    say(a + b + c)</code></pre>
+<ul><li>A) 11</li><li>B) 8</li><li>C) 10</li><li>D) 13</li></ul>
+<p><b>43.</b> We want to sum all the list values that are less than 6. What should the condition be?</p>
+<pre class="code"><code>when started:
+    myList = [10, 3, 5, 1, 9]
+    sum1 = 0
+    for i in range(0, len(myList)):
+        if ______:
+            sum1 += myList[i]
+    say(sum1)</code></pre>
+<ul><li>A) <code>i &lt; 6</code></li><li>B) <code>myList[i] &gt; 6</code></li><li>C) <code>myList &lt; 6</code></li><li>D) <code>myList[i] &lt; 6</code></li></ul>
+<p><b>44.</b> What will be the value of the <code>num1</code> variable after running this code?</p>
+<pre class="code"><code>when started:
+    list1 = [55, 39, 2, 73, 5]
+    num1 = list1[0]
+    i = 1
+    while i &lt; len(list1):
+        if num1 &gt; list1[i]:
+            num1 = list1[i]
+        i += 1</code></pre>
+<ul><li>A) 2</li><li>B) 73</li><li>C) 55</li><li>D) 5</li></ul>
+<p><b>45.</b> What will the actor say?</p>
+<pre class="code"><code>when started:
+    text1 = &quot;Logiscool&quot;
+    for i in range(3):
+        text1 = text1 + i
+    say(text1)</code></pre>
+<ul><li>A) Logiscool123</li><li>B) [Logiscool, “0”, “1”, “2”]</li><li>C) “Logiscool”+0+1+2</li><li>D) Logiscool012</li></ul>
+<p><b>46.</b> Which of the following can make our actor ineffective for Scoolcode physics?</p>
+<ul><li>A) <code>isCollides</code></li><li>B) <code>collisionShape</code></li><li>C) <code>isStatic</code></li><li>D) <code>damping</code></li></ul>
+<p><b>47.</b> How many changes (swaps) will happen with a bubble sort on <code>[9, 5, 3, 7]</code>? <code>Swap</code> swaps the two list elements on the given indexes.</p>
+<pre class="code"><code>list1 = [9, 5, 3, 7]
+n = len(list1)
+for i in range(n - 1):
+    for j in range(n - i - 1):
+        if list1[j] &gt; list1[j + 1]:
+            Swap(j, j + 1)</code></pre>
+<ul><li>A) 4</li><li>B) 3</li><li>C) 6</li><li>D) 2</li></ul>
+<p><b>48.</b> What will the actor say?</p>
+<pre class="code"><code>def myMath(a, b, c):
+    if c &lt; a:
+        c = a + 1
+    return a * b + c
+
+when started:
+    say(myMath(3, 4, 1))</code></pre>
+<ul><li>A) 13</li><li>B) 16</li><li>C) 12</li><li>D) 19</li></ul>
+<p><b>49.</b> What will be the value of <code>list1</code> after running this code? The <code>Swap</code> function runs a simple swap of the two elements.</p>
+<pre class="code"><code>def Sort():
+    i = 0
+    while i &lt; len(list1) - 1:
+        j = i + 1
+        while j &lt; len(list1):
+            if list1[j] &lt; list1[i]:
+                Swap(list1[i], list1[j])
+            j += 1
+        i += 1
+
+when started:
+    list1 = [5, 10, 3]
+    Sort()</code></pre>
+<ul><li>A) <code>[3, 5, 10]</code></li><li>B) <code>[10, 5, 3]</code></li><li>C) <code>[5, 10, 3]</code></li><li>D) <code>[3, 10, 5]</code></li></ul>
+<p><b>50.</b> What will be the value of <code>myList</code> after running this code?</p>
+<pre class="code"><code>when started:
+    myList = []
+    for i in range(5):
+        myList.append(i)
+    myList.pop()
+    say(myList)</code></pre>
+<ul><li>A) <code>[1, 2, 3, 4]</code></li><li>B) <code>[0, 1, 2, 3, 4]</code></li><li>C) <code>[]</code></li><li>D) <code>[0, 1, 2, 3]</code></li></ul>
+<h2>Answers and explanations</h2>
+<p>Count your correct answers. 45 or more: excellent. 35–44: very good. Under 35: read the chapters again and try once more.</p>
+<div class="tbl"><table><tr><th>#</th><th>Answer</th><th>Why</th></tr><tr><td>1</td><td>A</td><td>In a stack only the last (top) item can move. We can still read every item.</td></tr><tr><td>2</td><td>C</td><td>Each boat line is a stack, so only the last yacht can move.</td></tr><tr><td>3</td><td>C</td><td>Indexes start at 0, so the last index is the length minus 1.</td></tr><tr><td>4</td><td>A</td><td><code>temp</code> saves 3, <code>a</code> gets 7, then <code>b</code> gets the saved 3.</td></tr><tr><td>5</td><td>B</td><td>Without <code>temp</code>, the 3 is lost: <code>a</code> becomes 7, then <code>b</code> copies that 7.</td></tr><tr><td>6</td><td>C</td><td><code>temp</code> is the empty glass: it holds one value while the other moves.</td></tr><tr><td>7</td><td>D</td><td>4 × 3 = 12, then 12 − 2 = 10. <code>return</code> sends 10 back to <code>say</code>.</td></tr><tr><td>8</td><td>B</td><td>2 &gt; 3 is false, so the <code>else</code> part returns 0.</td></tr><tr><td>9</td><td>C</td><td><code>getpoint</code> gives 1 for every yacht in the right place. All 9 right = 9 points.</td></tr><tr><td>10</td><td>A</td><td>A boat line can hold at most 5 yachts, so we only move there if it has fewer than 5.</td></tr><tr><td>11</td><td>A</td><td>Linear search goes through the items one by one from the start.</td></tr><tr><td>12</td><td>D</td><td>It stops at the first match. If nothing matches, it stops at the end of the list.</td></tr><tr><td>13</td><td>B</td><td>The number 3 appears at indexes 0, 2 and 4: three times.</td></tr><tr><td>14</td><td>D</td><td>2, 4 and 6 are even: 3 numbers. (12 would be their sum.)</td></tr><tr><td>15</td><td>B</td><td>(2 + 4 + 9) ÷ 3 = 15 ÷ 3 = 5.</td></tr><tr><td>16</td><td>C</td><td><code>==</code> compares. A single <code>=</code> gives a value to a variable.</td></tr><tr><td>17</td><td>D</td><td>The answer of <code>ask</code> is text. We need a number to compare it with 1–9.</td></tr><tr><td>18</td><td>C</td><td>It checks index 1 (A), 2 (B), then finds C at index 3.</td></tr><tr><td>19</td><td>C</td><td>In our code <code>not</code> turns <code>True</code> into <code>False</code> and <code>False</code> into <code>True</code>.</td></tr><tr><td>20</td><td>A</td><td><code>not False</code> is <code>True</code>. That’s how a click picks the potion up.</td></tr><tr><td>21</td><td>D</td><td>Clones are numbered from 1. The extra item for index 0 keeps <code>my_list[cloneId]</code> right.</td></tr><tr><td>22</td><td>A</td><td><code>goTo(Pointer)</code> moves the actor to the mouse pointer.</td></tr><tr><td>23</td><td>C</td><td>We write the actor’s name, a dot, then <code>getClone(number)</code>.</td></tr><tr><td>24</td><td>D</td><td>One list for all the gifts plus one list for each colour: 1 + 3 = 4.</td></tr><tr><td>25</td><td>B</td><td><code>list2</code> gets every gift with <code>costumeId == 2</code>: three of them.</td></tr><tr><td>26</td><td>A</td><td>Clones also run the start event. The check stops clones from making clones.</td></tr><tr><td>27</td><td>B</td><td>Exchange sort compares item <code>i</code> with all items after it.</td></tr><tr><td>28</td><td>D</td><td>We only compare with the items after <code>i</code>, so <code>j</code> starts at <code>i + 1</code>.</td></tr><tr><td>29</td><td>C</td><td>The last item has no later item, so the outer loop stops one before it.</td></tr><tr><td>30</td><td>B</td><td>Bubble sort compares <code>i</code> and <code>i + 1</code>. The biggest item bubbles to the end.</td></tr><tr><td>31</td><td>C</td><td>4↔1, 4↔3, 4↔2: the list becomes <code>[1, 3, 2, 4]</code>. The 4 is now in its place.</td></tr><tr><td>32</td><td>A</td><td>4 swaps with 1, then with 3, then with 2: 3 swaps.</td></tr><tr><td>33</td><td>D</td><td>Each pass puts one more big item at the end, so the next pass can be shorter.</td></tr><tr><td>34</td><td>B</td><td>Items already in order are checked (<code>checks += 1</code>) but not swapped.</td></tr><tr><td>35</td><td>D</td><td><code>in</code> checks if the number is already drawn. We draw again so no number repeats.</td></tr><tr><td>36</td><td>C</td><td>12, 41 and 77 are in both lists: 3 hits.</td></tr><tr><td>37</td><td>A</td><td><code>when setup</code> runs before <code>when started</code>, so the settings are ready first.</td></tr><tr><td>38</td><td>D</td><td>A monitor is a box that shows a text and a variable’s value.</td></tr><tr><td>39</td><td>C</td><td>A bigger <code>speed</code> makes <code>-2 - speed</code> more negative, so the backdrop moves left faster.</td></tr><tr><td>40</td><td>A</td><td>The jump only starts when <code>canJump</code> is <code>True</code>. It becomes <code>True</code> again after landing.</td></tr><tr><td>41</td><td>B</td><td>The block repeats for each number in range 2 to 10, so the code is for i in range(2, 10).</td></tr><tr><td>42</td><td>C</td><td>3 &lt; 3 is false, so we go to else. 5 &lt; 3 is false, so c = 5 - 3 = 2. Then 5 + 3 + 2 = 10.</td></tr><tr><td>43</td><td>D</td><td>We compare the item, myList[i], with 6. The sum is 3 + 5 + 1 = 9.</td></tr><tr><td>44</td><td>A</td><td>A smaller item replaces num1 each time: this is minimum selection, so num1 = 2.</td></tr><tr><td>45</td><td>D</td><td>A number added to a text is joined to its end: Logiscool, then 0, 1 and 2.</td></tr><tr><td>46</td><td>C</td><td>When isStatic is True, the actor stays in place: gravity and forces do not move it.</td></tr><tr><td>47</td><td>A</td><td>Swaps: 9 with 5, 9 with 3, 9 with 7, then 5 with 3. That is 4 changes.</td></tr><tr><td>48</td><td>B</td><td>1 &lt; 3, so c = 3 + 1 = 4. Then 3 × 4 + 4 = 16.</td></tr><tr><td>49</td><td>A</td><td>Exchange sort: 3 swaps with 5 → [3, 10, 5], then 5 swaps with 10 → [3, 5, 10].</td></tr><tr><td>50</td><td>D</td><td>The loop adds 0, 1, 2, 3, 4. pop() with no index removes the last item, 4.</td></tr></table></div></article></div></section>
+  <section class="view" id="v-guide"><article class="content"><h1>Practice test solutions</h1><p class="sub">Visual and Text Programming exam · after Mix Advanced 312</p><p class="lead">These are the official practice test questions with their answers and explanations. Try each one yourself first, then open the answer.</p>
+<p>Practice test link: <a href="https://lsc.io/mixpractice" target="_blank" rel="noopener">lsc.io/mixpractice</a></p>
+<div class="gq"><h3>Question 1 of 10</h3><p><b>Which is the correct code form for this block code?</b></p><div class="blk"><span class="b-start">▶ When Started</span><span class="b-loop">get each item of <span class="b-range">range <i>2</i> to <i>10</i></span> as i</span></div><details><summary>Show answer</summary><pre class="code"><code>when started:
+    for i in range(2, 10):
+        pass</code></pre><p>This is the code that the block turns into on the text programming side.</p></details></div><div class="gq"><h3>Question 2 of 10</h3><p><b>What will the actor say?</b></p><pre class="code"><code>when started:
+    a = 5
+    b = 3
+    c = 3
+    if b &lt; c and a &gt; b:
+        c = a + b
+    else:
+        if a &lt; b:
+            a = b + 1
+        else:
+            c = a - b
+    say(a + b + c)</code></pre><details><summary>Show answer</summary><p class="ans">10</p><p>The first if goes to the else branch, because 3 &lt; 3 is false. Then 5 &lt; 3 is false too, so in the inner else c = 5 − 3 = 2. The actor says 5 + 3 + 2 = 10.</p></details></div><div class="gq"><h3>Question 3 of 10</h3><p><b>What should be the condition if we want to sum all the list values that are less than 6? Write exactly 1 condition in the gap.</b></p><pre class="code"><code>when started:
+    myList = [10, 3, 5, 1, 9]
+    sum1 = 0
+    for i in range(0, len(myList)):
+        if ____:
+            sum1 += myList[i]
+    say(sum1)</code></pre><details><summary>Show answer</summary><p class="ans">myList[i] &lt; 6   or   myList[i] &lt;= 5</p><p>We check the value of the list element at index i: less than 6, or less than or equal to 5.</p></details></div><div class="gq"><h3>Question 4 of 10</h3><p><b>What will be the value of the num1 variable after running this code?</b></p><pre class="code"><code>when started:
+    list1 = [55, 39, 2, 73, 5]
+    num1 = list1[0]
+    i = 1
+    while i &lt; len(list1):
+        if num1 &gt; list1[i]:
+            num1 = list1[i]
+        i += 1</code></pre><details><summary>Show answer</summary><p class="ans">2</p><p>num1 starts at 55. 39 is less than 55, so num1 becomes 39. 2 is less than 39, so it becomes 2. No later value is less than 2.</p></details></div><div class="gq"><h3>Question 5 of 10</h3><p><b>What will the actor say?</b></p><pre class="code"><code>when started:
+    text1 = &quot;Logiscool&quot;
+    for i in range(3):
+        text1 = text1 + i
+    say(text1)</code></pre><details><summary>Show answer</summary><p class="ans">Logiscool012</p><p>i goes from 0 to 2. Adding a number to a text puts it at the end as new characters.</p></details></div><div class="gq"><h3>Question 6 of 10</h3><p><b>Which of the following can make our actor ineffective for Scoolcode physics? (isCollides, collisionShape, isStatic, damping)</b></p><details><summary>Show answer</summary><p class="ans">isStatic</p><p>A static actor stays in place: it can't fall and can't be pushed.</p></details></div><div class="gq"><h3>Question 7 of 10</h3><p><b>How many changes will happen with a bubble sort on [9, 5, 3, 7]? Swap swaps the two list elements on the given indexes.</b></p><pre class="code"><code>list1 = [9, 5, 3, 7]
+n = len(list1)
+for i in range(n - 1):
+    for j in range(n - i - 1):
+        if list1[j] &gt; list1[j + 1]:
+            Swap(j, j + 1)</code></pre><details><summary>Show answer</summary><p class="ans">4</p><p>9↔5 → [5, 9, 3, 7]. 9↔3 → [5, 3, 9, 7]. 9↔7 → [5, 3, 7, 9]. Then back at the start, 5↔3 → [3, 5, 7, 9]. 4 swaps in total.</p></details></div><div class="gq"><h3>Question 8 of 10</h3><p><b>What will the actor say?</b></p><pre class="code"><code>def myMath(a, b, c):
+    if c &lt; a:
+        c = a + 1
+    return a * b + c
+
+when started:
+    say(myMath(3, 4, 1))</code></pre><details><summary>Show answer</summary><p class="ans">16</p><p>a = 3, b = 4, c = 1. Since 1 &lt; 3, c = 3 + 1 = 4. The function returns 3 × 4 + 4 = 16.</p></details></div><div class="gq"><h3>Question 9 of 10</h3><p><b>What will be the value of list1 after running this code? The Swap function runs a simple swap of the two elements.</b></p><pre class="code"><code>def Sort():
+    i = 0
+    while i &lt; len(list1) - 1:
+        j = i + 1
+        while j &lt; len(list1):
+            if list1[j] &lt; list1[i]:
+                Swap(list1[i], list1[j])
+            j += 1
+        i += 1
+
+when started:
+    list1 = [5, 10, 3]
+    Sort()</code></pre><details><summary>Show answer</summary><p class="ans">[3, 5, 10]</p><p>i = 0: 10 &lt; 5 is false; 3 &lt; 5 is true, swap → [3, 10, 5]. i = 1: 5 &lt; 10 is true, swap → [3, 5, 10].</p></details></div><div class="gq"><h3>Question 10 of 10</h3><p><b>What will be the value of myList after running this code?</b></p><pre class="code"><code>when started:
+    myList = []
+    for i in range(5):
+        myList.append(i)
+    myList.pop()
+    say(myList)</code></pre><details><summary>Show answer</summary><p class="ans">[0, 1, 2, 3]</p><p>The loop makes [0, 1, 2, 3, 4]. pop() removes the last element.</p></details></div></article></section>
+  <section class="view" id="v-tips"><article class="content"><h1>Exam tips</h1><p class="sub">Read this the day before the exam.</p><h2>Before the exam: what the exam looks like</h2>
+<p>The <b>Visual and Text Programming exam</b> after Mix Advanced has <b>10 questions in 20 minutes</b>. You can move with <b>Previous</b> and <b>Next</b> and change your answers until you press <b>Finish</b>. There are three kinds of questions:</p>
+<div class="tbl"><table><tr><th>Kind</th><th>What you do</th><th>Tip</th></tr>
+<tr><td>Select the correct answer</td><td>Click one of the options</td><td>Trace the code yourself before you look at the options.</td></tr>
+<tr><td>Type in your answer</td><td>Type only the result, for example <code>16</code> or <code>[0, 1, 2, 3]</code></td><td>No words, no units. Lists in square brackets.</td></tr>
+<tr><td>Fill out the gap</td><td>Write exactly one condition or expression</td><td>Check the <b>item</b> <code>myList[i]</code>, not the index <code>i</code>.</td></tr></table></div>
+<h2>Extra ideas the exam uses</h2>
+<p>Most exam questions use the ideas from the two coursebooks. These are the few small extras. Learn them too.</p>
+<h3>1. From blocks to text: range</h3>
+<div class="blk"><span class="b-start">▶ When Started</span><span class="b-loop">get each item of <span class="b-range">range <i>2</i> to <i>10</i></span> as i</span></div>
+<pre class="code"><code>when started:
+    for i in range(2, 10):
+        pass</code></pre>
+<ul><li><code>range(2, 10)</code> gives 2, 3, 4 … 9. It stops <b>before</b> the last number.</li><li><code>range(5)</code> gives 0, 1, 2, 3, 4: it starts at 0.</li><li><code>while</code> needs a condition, so <code>while i in range(2, 10)</code> is not the same block.</li></ul>
+<h3>2. Text + number</h3>
+<p>In Scoolcode, adding a number to a text joins it to the end of the text:</p>
+<pre class="code"><code>text1 = "Logiscool"
+for i in range(3):
+    text1 = text1 + i
+say(text1)          # Logiscool012</code></pre>
+<h3>3. <code>pop()</code> and <code>pop(0)</code></h3>
+<ul><li><code>myList.pop(0)</code> removes the <b>first</b> item.</li><li><code>myList.pop()</code> with nothing in the brackets removes the <b>last</b> item.</li></ul>
+<pre class="code"><code>myList = []
+for i in range(5):
+    myList.append(i)   # [0, 1, 2, 3, 4]
+myList.pop()           # [0, 1, 2, 3]</code></pre>
+<h3>4. <code>and</code>, <code>or</code>, <code>not</code></h3>
+<div class="tbl"><table><tr><th>Operator</th><th>True when…</th><th>Example (a = 3, b = 8)</th></tr>
+<tr><td><code>and</code></td><td>both parts are true</td><td><code>a &gt; 5 and b &gt; 5</code> → False</td></tr>
+<tr><td><code>or</code></td><td>at least one part is true</td><td><code>a &gt; 5 or b &gt; 5</code> → True</td></tr>
+<tr><td><code>not</code></td><td>flips True and False</td><td><code>not (a &gt; 5)</code> → True</td></tr></table></div>
+<h3>5. Nested if / else: trace it step by step</h3>
+<p>Write the variables on paper and change them line by line. Only one branch runs.</p>
+<pre class="code"><code>a = 5
+b = 3
+c = 3
+if b &lt; c and a &gt; b:   # 3 &lt; 3 is False → the whole "and" is False
+    c = a + b
+else:
+    if a &lt; b:         # 5 &lt; 3 is False
+        a = b + 1
+    else:
+        c = a - b     # c = 2
+say(a + b + c)        # 5 + 3 + 2 = 10</code></pre>
+<h3>6. Multiplication comes first</h3>
+<p><code>a * b + c</code> with a = 3, b = 4, c = 4 is 12 + 4 = 16. <code>a + b * c</code> with a = 2, b = 5, c = 4 is 2 + 20 = 22.</p>
+<h3>7. <code>&lt;</code> and <code>&lt;=</code></h3>
+<p>For whole numbers, <code>x &lt; 6</code> means the same as <code>x &lt;= 5</code>. Both are correct in a gap question. <code>x &gt; 5</code> is the same as <code>x &gt;= 6</code>.</p>
+<h3>8. Counting bubble sort swaps</h3>
+<p>The exam writes bubble sort with two <code>for</code> loops:</p>
+<pre class="code"><code>n = len(list1)
+for i in range(n - 1):
+    for j in range(n - i - 1):
+        if list1[j] &gt; list1[j + 1]:
+            Swap(j, j + 1)</code></pre>
+<p>Go pass by pass. On <code>[9, 5, 3, 7]</code>: pass 1 swaps 9↔5, 9↔3, 9↔7 → <code>[5, 3, 7, 9]</code>. Pass 2 swaps 5↔3 → <code>[3, 5, 7, 9]</code>. Pass 3 swaps nothing. Total: <b>4</b>.</p>
+<div class="note"><p><b>Shortcut check:</b> the number of swaps equals the number of pairs that are in the wrong order. In <code>[9, 5, 3, 7]</code> the wrong pairs are (9,5), (9,3), (9,7), (5,3): 4.</p></div>
+</article></section>
+
+  <section class="view" id="v-exams">
+    <div id="examList">
+      <article class="content"><h1>Practice exams</h1>
+      <p class="sub">These exams look just like the real one. Use <b>Previous</b> and <b>Next</b>, and change your answers any time before you press <b>Finish</b>. You have 2 minutes for each question.</p>
+      <div class="exams" id="examCards"></div></article>
+    </div>
+    <div id="examRun" class="hidden"></div>
+  </section>
+</main>
+<footer>Mix Advanced 312 · Eng. Mohamed Ghazy</footer>
+
+<script>
+const EXAMS = [{"id": "e1", "title": "Exam 1 · Sessions 1–8", "minutes": 30, "q": [{"type": "text", "t": "What will the actor say?", "c": "when started:\n    myList = [7, 2, 9, 4]\n    say(myList[2])", "acc": ["9"], "e": "Indexes start at 0: myList[0] is 7, myList[1] is 2, myList[2] is 9."}, {"type": "text", "t": "What will the actor say?", "c": "when started:\n    nums = [3, 8, 1]\n    nums.append(5)\n    nums.pop(0)\n    say(len(nums))", "acc": ["3"], "e": "append(5) gives [3, 8, 1, 5]. pop(0) removes the first item: [8, 1, 5]. That's 3 items."}, {"type": "mcq", "t": "A ball is already moving. Which command ADDS a new push to the movement it already has?", "o": ["physics.setVelocity()", "move()", "physics.applyForce()", "physics.isStatic"], "a": 2, "e": "applyForce() adds to the old movement. setVelocity() replaces it."}, {"type": "mcq", "t": "We set physics.isStatic = False on a ball. What happens?", "o": ["The ball can fall and be pushed", "The ball becomes invisible", "The ball can't be touched", "Nothing changes"], "a": 0, "e": "A static actor stays in place. Turning static off lets gravity and forces move it."}, {"type": "text", "t": "What will the actor say?", "c": "when started:\n    myList = [6, -2, 4, 0, 3]\n    total = 0\n    i = 0\n    while i < len(myList):\n        total += myList[i]\n        i += 1\n    say(total)", "acc": ["11"], "e": "6 + (−2) + 4 + 0 + 3 = 11."}, {"type": "gap", "t": "What should the condition be if we want to sum all the list values that are greater than 4? Write exactly 1 condition in the gap.", "c": "when started:\n    myList = [2, 7, 4, 9, 1]\n    sum1 = 0\n    for i in range(0, len(myList)):\n        if ____:\n            sum1 += myList[i]\n    say(sum1)", "acc": ["myList[i]>4", "myList[i]>=5", "4<myList[i]", "5<=myList[i]"], "e": "We check the item, myList[i], not the index i. myList[i] > 4 (or >= 5) adds 7 + 9 = 16."}, {"type": "text", "t": "What will the actor say?", "c": "when started:\n    myList = [5, 8, 2, 7, 10]\n    count = 0\n    for i in range(0, len(myList)):\n        if myList[i] % 2 == 0:\n            count += 1\n    say(count)", "acc": ["3"], "e": "Counting adds 1 for every even number: 8, 2 and 10."}, {"type": "text", "t": "What will be the value of the num1 variable after running this code?", "c": "when started:\n    list1 = [42, 17, 30, 8, 25]\n    num1 = list1[0]\n    i = 1\n    while i < len(list1):\n        if num1 > list1[i]:\n            num1 = list1[i]\n        i += 1", "acc": ["8"], "e": "Every time num1 is bigger than an item, it takes that item: 42 → 17 → 8. This is minimum selection."}, {"type": "mcq", "t": "What will this program find?", "c": "num = list1[0]\ni = 1\nwhile i < len(list1):\n    if num < list1[i]:\n        num = list1[i]\n    i += 1", "o": ["minimum", "maximum"], "a": 1, "e": "num < list1[i] means the item is bigger than num. Bigger items replace num, so it finds the maximum."}, {"type": "text", "t": "What will the actor say?", "c": "when started:\n    list1 = [-4, -9, -1, -6]\n    num = list1[0]\n    i = 1\n    while i < len(list1):\n        if num < list1[i]:\n            num = list1[i]\n        i += 1\n    say(num)", "acc": ["-1"], "e": "This is maximum selection. With negative numbers the one closest to 0 is the biggest: −1."}, {"type": "text", "t": "What is the average of this list? Type only the number.", "c": "myList = [4, 6, 8, 2]", "acc": ["5", "5.0"], "e": "(4 + 6 + 8 + 2) ÷ 4 = 20 ÷ 4 = 5."}, {"type": "text", "t": "What will the actor say?", "c": "def double(a, b):\n    return a * 2 + b\n\nwhen started:\n    say(double(3, 4))", "acc": ["10"], "e": "3 × 2 = 6, then 6 + 4 = 10."}, {"type": "text", "t": "What will the actor say?", "c": "when started:\n    say(round(7 / 3 * 1000) / 1000)", "acc": ["2.333"], "e": "7 ÷ 3 = 2.3333…, ×1000 = 2333.33, round = 2333, ÷1000 = 2.333."}, {"type": "text", "t": "In Flappy Bat we press space, then the gravity loop runs 3 times. How much did y increase?", "c": "when keyPressed(\"space\"):\n    v = 8\n\n# gravity loop\nwhile game:\n    v -= 1\n    y += v", "acc": ["18"], "e": "v changes first: 7, 6, 5. 7 + 6 + 5 = 18."}, {"type": "mcq", "t": "The life variable was created inside a \"when cloned\" event. Where can we use it?", "o": ["In every actor", "Only inside that same event", "In every event of the same actor", "On the stage only"], "a": 1, "e": "A variable created inside an event exists only in that event."}]}, {"id": "e2", "title": "Exam 2 · Sessions 9–16", "minutes": 30, "q": [{"type": "mcq", "t": "The list boats is used as a stack. Which item can we move?", "o": ["The first item", "Any item", "The last item", "The middle item"], "a": 2, "e": "In a stack only the last (top) item can move."}, {"type": "gap", "t": "Fill the gap so the actor says the LAST element of the list boats, whatever its length. Write exactly 1 expression.", "c": "when started:\n    boats = [4, 7, 1, 9, 3]\n    say(____)", "acc": ["boats[len(boats)-1]", "boats[-1]"], "e": "The last index is the length minus 1: boats[len(boats) - 1]."}, {"type": "text", "t": "What will the actor say?", "c": "when started:\n    a = 4\n    b = 9\n    a = b\n    b = a\n    say(a + b)", "acc": ["18"], "e": "Without temp the 4 is lost: a becomes 9, then b copies 9. 9 + 9 = 18."}, {"type": "text", "t": "What will the actor say?", "c": "when started:\n    x = 2\n    y = 6\n    temp = x\n    x = y\n    y = temp\n    say(x - y)", "acc": ["4"], "e": "The swap works: x = 6 and y = 2. 6 − 2 = 4."}, {"type": "text", "t": "What will searchI(\"M\") return?", "c": "list1 = [0, \"K\", \"M\", \"P\", \"M\"]\n\ndef searchI(item):\n    ind = 1\n    while item != list1[ind]:\n        ind += 1\n    return ind", "acc": ["2"], "e": "Linear search stops at the FIRST match: \"M\" is at index 2."}, {"type": "text", "t": "What will the actor say?", "c": "def numberOf(num):\n    number_of = 0\n    i = 0\n    while i < len(my_list):\n        if my_list[i] == num:\n            number_of += 1\n        i += 1\n    return number_of\n\nwhen started:\n    my_list = [7, 2, 7, 9, 7, 7]\n    say(numberOf(7))", "acc": ["4"], "e": "7 appears at indexes 0, 2, 4 and 5: 4 times."}, {"type": "mcq", "t": "Why do we write number(ask(\"...\")) instead of just ask(\"...\")?", "o": ["To ask the question twice", "ask gives back text and number turns it into a number", "To make the answer longer", "ask doesn't work alone"], "a": 1, "e": "The answer of ask is text. number() lets us compare it with numbers."}, {"type": "text", "t": "What will the actor say?", "c": "when started:\n    flag = False\n    flag = not flag\n    flag = not flag\n    say(flag)", "acc": ["false"], "e": "not flips the value twice: False → True → False."}, {"type": "text", "t": "The gifts have these costume ids. After sorting into groups, how many gifts are in list1?", "c": "lista costume ids: [2, 1, 2, 3, 2, 1]\n\nif lista[i].costumeId == 1:\n    list1.append(lista[i])", "acc": ["2"], "e": "list1 only gets the gifts with costumeId 1: there are two."}, {"type": "text", "t": "How many swaps does this exchange sort make on [6, 2, 5]?", "c": "list1 = [6, 2, 5]\ni = 0\nwhile i < len(list1) - 1:\n    j = i + 1\n    while j < len(list1):\n        if list1[j] < list1[i]:\n            listSwap(list1, i, j)\n        j += 1\n    i += 1", "acc": ["2"], "e": "i=0: 2 < 6 swap → [2, 6, 5]; 5 < 2 no. i=1: 5 < 6 swap → [2, 5, 6]. 2 swaps."}, {"type": "text", "t": "How many changes will happen with a bubble sort on [8, 6, 7, 5]? Swap swaps the two list elements on the given indexes.", "c": "list1 = [8, 6, 7, 5]\nn = len(list1)\nfor i in range(n - 1):\n    for j in range(n - i - 1):\n        if list1[j] > list1[j + 1]:\n            Swap(j, j + 1)", "acc": ["5"], "e": "Pass 1: 8↔6, 8↔7, 8↔5 → [6, 7, 5, 8]. Pass 2: 7↔5 → [6, 5, 7, 8]. Pass 3: 6↔5 → [5, 6, 7, 8]. 3 + 1 + 1 = 5."}, {"type": "mcq", "t": "What is the list after the FIRST pass of bubble sort on [5, 2, 7, 1]?", "o": ["[1, 2, 5, 7]", "[2, 5, 7, 1]", "[2, 1, 5, 7]", "[2, 5, 1, 7]"], "a": 3, "e": "5↔2 → [2, 5, 7, 1]; 5 and 7 stay; 7↔1 → [2, 5, 1, 7]. Only the 7 is surely in place."}, {"type": "text", "t": "What will the actor say?", "c": "when started:\n    numbers = [4, 15, 22, 36, 40]\n    lottery = [15, 8, 40, 22, 9]\n    result = 0\n    for i in range(5):\n        if numbers[i] in lottery:\n            result += 1\n    say(result)", "acc": ["3"], "e": "15, 22 and 40 are in the lottery list: 3 hits."}, {"type": "mcq", "t": "Which event runs first?", "o": ["when started", "when signalReceived(\"start\")", "when setup", "when keyPressed(\"space\")"], "a": 2, "e": "when setup runs before when started."}, {"type": "mcq", "t": "What will be the value of myList after running this code?", "c": "when started:\n    myList = []\n    for i in range(4):\n        myList.append(i * 2)\n    myList.pop()\n    say(myList)", "o": ["[2, 4, 6]", "[0, 2, 4, 6]", "[0, 2, 4]", "[]"], "a": 2, "e": "The loop gives [0, 2, 4, 6]. pop() with no index removes the last item."}]}, {"id": "e3", "title": "Final exam · Sessions 1–16", "minutes": 40, "q": [{"type": "mcq", "t": "Which is the correct code form for this block code?", "blk": ["When Started", "get each item of  range 3 to 8  as i"], "o": ["when started:\n    for:\n        pass", "when started:\n    for i in range(3, 8):\n        pass", "when started:\n    for i in range(8):\n        pass", "when started\n    while i in range(3, 8):\n        pass"], "a": 1, "mono": true, "e": "\"get each item of range 3 to 8 as i\" is for i in range(3, 8). It goes 3, 4, 5, 6, 7."}, {"type": "text", "t": "What will the actor say?", "c": "when started:\n    a = 4\n    b = 6\n    c = 2\n    if c < b and a > b:\n        c = a + b\n    else:\n        if a < b:\n            a = b + 1\n        else:\n            c = a - b\n    say(a + b + c)", "acc": ["15"], "e": "2 < 6 is true but 4 > 6 is false, so and is false → else. 4 < 6 is true, so a = 7. 7 + 6 + 2 = 15."}, {"type": "gap", "t": "What should the condition be if we want to sum all the list values that are greater than 5? Write exactly 1 condition in the gap.", "c": "when started:\n    myList = [2, 8, 5, 11, 4]\n    sum1 = 0\n    for i in range(0, len(myList)):\n        if ____:\n            sum1 += myList[i]\n    say(sum1)", "acc": ["myList[i]>5", "myList[i]>=6", "5<myList[i]", "6<=myList[i]"], "e": "Check the item: myList[i] > 5 (or >= 6). It adds 8 + 11 = 19. 5 itself is not greater than 5."}, {"type": "text", "t": "What will be the value of the num1 variable after running this code?", "c": "when started:\n    list1 = [64, 21, 9, 47, 13]\n    num1 = list1[0]\n    i = 1\n    while i < len(list1):\n        if num1 > list1[i]:\n            num1 = list1[i]\n        i += 1", "acc": ["9"], "e": "64 → 21 → 9. Nothing after it is smaller than 9."}, {"type": "mcq", "t": "What will the actor say?", "c": "when started:\n    text1 = \"Code\"\n    for i in range(1, 4):\n        text1 = text1 + i\n    say(text1)", "o": ["Code012", "Code123", "\"Code\"+1+2+3", "[Code, \"1\", \"2\", \"3\"]"], "a": 1, "e": "i goes 1, 2, 3 (range stops before 4). Adding a number to a text joins it at the end: Code123."}, {"type": "mcq", "t": "Which property, when it is True, keeps our actor out of Scoolcode physics (it can't fall and can't be pushed)?", "o": ["isCollides", "collisionShape", "isStatic", "damping"], "a": 2, "e": "A static actor stays in place. Gravity and forces don't move it."}, {"type": "text", "t": "How many changes will happen with a bubble sort on [5, 9, 4, 8, 1]? Swap swaps the two list elements on the given indexes.", "c": "list1 = [5, 9, 4, 8, 1]\nn = len(list1)\nfor i in range(n - 1):\n    for j in range(n - i - 1):\n        if list1[j] > list1[j + 1]:\n            Swap(j, j + 1)", "acc": ["7"], "e": "Pass 1: 9↔4, 9↔8, 9↔1 (3). Pass 2: 5↔4, 8↔1 (2). Pass 3: 5↔1 (1). Pass 4: 4↔1 (1). Total 7."}, {"type": "text", "t": "What will the actor say?", "c": "def myMath(a, b, c):\n    if c > b:\n        c = b - 1\n    return a + b * c\n\nwhen started:\n    say(myMath(2, 5, 9))", "acc": ["22"], "e": "9 > 5, so c = 4. Multiplication comes first: 2 + 5 × 4 = 2 + 20 = 22."}, {"type": "mcq", "t": "What will be the value of list1 after running this code? The Swap function runs a simple swap of the two elements.", "c": "def Sort():\n    i = 0\n    while i < len(list1) - 1:\n        j = i + 1\n        while j < len(list1):\n            if list1[j] < list1[i]:\n                Swap(list1[i], list1[j])\n            j += 1\n        i += 1\n\nwhen started:\n    list1 = [8, 3, 6]\n    Sort()", "o": ["[8, 3, 6]", "[3, 8, 6]", "[3, 6, 8]", "[8, 6, 3]"], "a": 2, "e": "This is exchange sort: [8, 3, 6] → [3, 8, 6] → [3, 6, 8]."}, {"type": "mcq", "t": "What will be the value of myList after running this code?", "c": "when started:\n    myList = []\n    for i in range(1, 6):\n        myList.append(i * 2)\n    myList.pop()\n    say(myList)", "o": ["[2, 4, 6, 8, 10]", "[4, 6, 8, 10]", "[0, 2, 4, 6, 8]", "[2, 4, 6, 8]"], "a": 3, "e": "i goes 1 to 5, so the list is [2, 4, 6, 8, 10]. pop() removes the last item, 10."}, {"type": "text", "t": "What will the actor say?", "c": "when started:\n    myList = [12, 5, 8, 3]\n    say(myList[len(myList) - 1] + myList[0])", "acc": ["15"], "e": "The last item is 3 and the first is 12: 3 + 12 = 15."}, {"type": "text", "t": "What will the actor say?", "c": "when started:\n    myList = [3, 6, 9, 12, 15]\n    count = 0\n    for i in range(0, len(myList)):\n        if myList[i] % 2 == 1:\n            count += 1\n    say(count)", "acc": ["3"], "e": "% 2 == 1 means odd: 3, 9 and 15."}, {"type": "text", "t": "What is the average of this list? Type only the number.", "c": "myList = [3, 9, 6, 6]", "acc": ["6", "6.0"], "e": "(3 + 9 + 6 + 6) ÷ 4 = 24 ÷ 4 = 6."}, {"type": "text", "t": "In Flappy Bat we press space, then the gravity loop runs 3 times. How much did y increase?", "c": "when keyPressed(\"space\"):\n    v = 6\n\n# gravity loop\nwhile game:\n    v -= 1\n    y += v", "acc": ["12"], "e": "v changes first: 5, 4, 3. 5 + 4 + 3 = 12."}, {"type": "text", "t": "What will searchI(30) return?", "c": "list1 = [0, 10, 30, 20, 30]\n\ndef searchI(item):\n    ind = 1\n    while item != list1[ind]:\n        ind += 1\n    return ind", "acc": ["2"], "e": "Linear search stops at the first 30, at index 2."}, {"type": "mcq", "t": "Which variable can ALL actors read and change?", "o": ["A variable created inside a \"when cloned\" event", "A variable created in one actor", "A variable created on the stage", "A loop variable like i"], "a": 2, "e": "Variables created on the stage (backdrop) are global."}, {"type": "mcq", "t": "Why do we write not isClone in this code?", "c": "when keyPressed(\"space\"):\n    if bulletNumber > 0 and not isClone:\n        createClone(self)", "o": ["So the bullet is invisible", "So only the original actor makes copies", "So the bullets move faster", "So bulletNumber never changes"], "a": 1, "e": "Clones also hear the key. Without the check every clone would copy itself."}, {"type": "text", "t": "What will the actor say?", "c": "when started:\n    flag = True\n    for i in range(3):\n        flag = not flag\n    say(flag)", "acc": ["false"], "e": "Three flips: True → False → True → False."}, {"type": "mcq", "t": "For whole numbers, which condition means the same as myList[i] < 6?", "o": ["myList[i] <= 6", "myList[i] <= 5", "myList[i] > 5", "myList[i] == 6"], "a": 1, "e": "Less than 6 means 5 or less, so <= 5 is the same for whole numbers."}, {"type": "text", "t": "What will the actor say?", "c": "when started:\n    a = 3\n    b = 8\n    c = 0\n    if a > 5 or b > 5:\n        c += 1\n    if a > 5 and b > 5:\n        c += 10\n    say(c)", "acc": ["1"], "e": "or needs one true part (8 > 5), so c = 1. and needs both, but 3 > 5 is false."}]}];
+const $ = s => document.querySelector(s);
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+
+/* name */
+const nameIn=$("#nameIn"); nameIn.value=store.get("hub-name")||""; nameIn.oninput=()=>store.set("hub-name",nameIn.value.trim());
+
+/* syntax highlight */
+function hl(src){
+  const esc=src.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  return esc.split("\n").map(line=>line.replace(/(#.*$)|("[^"]*")|\b(def|while|if|else|elif|for|in|return|and|or|not|True|False|when|started|cloned|pass|range|setup)\b|\b(\d+(?:\.\d+)?)\b|\b(say|len|round|append|pop|number|ask|Swap|listSwap|createClone|goTo|createMonitor)\b/g,
+    (m,c,s,k,n,f)=>c?`<span class="c">${c}</span>`:s?`<span class="s">${s}</span>`:k?`<span class="k">${k}</span>`:n?`<span class="n">${n}</span>`:f?`<span class="f">${f}</span>`:m)).join("\n");
+}
+document.querySelectorAll("pre.code code").forEach(c=>{c.innerHTML=hl(c.textContent)});
+
+/* book TOCs + collapse answers */
+function prepBook(cId,tocId,jumpId){
+  const c=document.getElementById(cId), toc=document.getElementById(tocId);
+  toc.innerHTML="<b>Chapters</b>";
+  const sel=document.createElement("select"); sel.innerHTML="<option value=\"\">📖 Jump to a chapter…</option>"; document.getElementById(jumpId).appendChild(sel);
+  sel.onchange=()=>{const h=document.getElementById(sel.value); if(h) h.scrollIntoView({behavior:"smooth"}); sel.value="";};
+  c.querySelectorAll("h2").forEach((h,i)=>{
+    h.id=cId+"-s"+i;
+    const a=document.createElement("a"); a.href="#"+h.id; a.textContent=h.textContent;
+    a.onclick=e=>{e.preventDefault(); h.scrollIntoView({behavior:"smooth"});};
+    toc.appendChild(a);
+    const op=document.createElement("option"); op.value=h.id; op.textContent=h.textContent; sel.appendChild(op);
+    if(/^Answers/.test(h.textContent)){
+      const d=document.createElement("details"); d.className="answers";
+      d.innerHTML="<summary>Show the answers (try the questions first!)</summary>";
+      let n=h.nextElementSibling; const move=[];
+      while(n && n.tagName!=="H2"){move.push(n); n=n.nextElementSibling;}
+      move.forEach(m=>d.appendChild(m)); h.after(d);
+    }
+  });
+}
+prepBook("c1","toc1","jump1"); prepBook("c2","toc2","jump2");
+
+/* router */
+function route(){
+  let v=(location.hash||"#home").slice(1);
+  if(!document.getElementById("v-"+v)) v="home";
+  document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
+  document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
+  if(v==="exams" && !running) showExamList();
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",()=>{ if(running && location.hash!=="#exams"){ if(!confirm("Leave the exam? Your answers will be lost.")){ history.replaceState(null,"","#exams"); return;} stopExam(); } route(); });
+
+/* ---------- exams ---------- */
+let running=null;
+function showExamList(){
+  $("#examList").classList.remove("hidden"); $("#examRun").classList.add("hidden");
+  $("#examCards").innerHTML=EXAMS.map(E=>{
+    const best=store.get("hub-best-"+E.id);
+    return `<div class="ex"><h3>${E.title}</h3>
+      <div class="meta">${E.q.length} questions · ${E.minutes} minutes</div>
+      <div class="best">${best?("Best score: "+best):""}</div>
+      <button class="btn lime" data-e="${E.id}">Start exam</button></div>`;}).join("");
+  document.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>startExam(b.dataset.e));
+}
+function norm(s){return String(s).toLowerCase().replace(/\s+/g,"").replace(/[“”]/g,'"').replace(/;$/,"")}
+function startExam(id){
+  const E=EXAMS.find(e=>e.id===id);
+  running={E, i:0, ans:E.q.map(()=>null), start:new Date(), left:E.minutes*60, timer:null};
+  $("#examList").classList.add("hidden"); $("#examRun").classList.remove("hidden");
+  running.timer=setInterval(()=>{ running.left--; paintInfo(); if(running.left<=0) finish(true); },1000);
+  renderQ();
+}
+function stopExam(){ if(running){clearInterval(running.timer); running=null;} }
+function fmt(s){s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function paintInfo(){
+  const el=$("#exInfo"); if(!el||!running) return;
+  const spent=running.E.minutes*60-running.left;
+  el.innerHTML=`User: ${esc(store.get("hub-name")||"Student")}<br><b>Quiz started</b> at: ${running.start.toLocaleString()}<br>Total time spent: ${fmt(spent)}<br><span class="${running.left<120?"low":""}">Total time remaining: ${fmt(running.left)}</span>`;
+}
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function blockHTML(b){
+  const m=b[1].match(/range (\d+) to (\d+)/);
+  return `<div class="blk"><span class="b-start">▶ ${esc(b[0])}</span><span class="b-loop">get each item of <span class="b-range">range <i>${m[1]}</i> to <i>${m[2]}</i></span> as i</span></div>`;
+}
+function renderQ(){
+  const {E,i,ans}=running, q=E.q[i], N=E.q.length;
+  let h=`<div class="exam"><div class="ex-bar">Mix Advanced 312 · ${esc(E.title)}</div><div class="ex-info" id="exInfo"></div>
+  <div class="qnav">${E.q.map((_,k)=>`<button class="${ans[k]!==null&&ans[k]!==""?"done":""} ${k===i?"cur":""}" data-go="${k}">${k+1}</button>`).join("")}</div>
+  <div class="qtitle">Question ${i+1} of ${N}: ${esc(q.t)}</div>`;
+  if(q.blk) h+=blockHTML(q.blk);
+  if(q.type==="gap"){
+    const parts=q.c.split("____");
+    h+=`<div class="qhint">Fill out the gap!</div><div class="gapcode">${esc(parts[0])}<input class="gapin" id="gapIn" autocomplete="off" spellcheck="false">${esc(parts[1])}</div>`;
+  } else if(q.c){
+    h+=`<pre class="code"><code>${hl(q.c)}</code></pre>`;
+  }
+  if(q.type==="mcq"){
+    h+=`<div class="qhint">Select the correct answer:</div><div class="opts ${q.mono?"mono":""}">${q.o.map((o,k)=>`<button class="opt ${q.mono?"mono":""} ${ans[i]===k?"sel":""}" data-o="${k}">${esc(o)}</button>`).join("")}</div>`;
+  } else if(q.type==="text"){
+    h+=`<div class="qhint">Type in your answer:</div><textarea class="ta" id="taIn" spellcheck="false"></textarea>`;
+  }
+  h+=`<div class="exnav"><button class="btn" id="prevB" ${i===0?"disabled":""}>Previous</button>
+      ${i===N-1?`<button class="btn finish" id="finB">Finish</button>`:`<button class="btn" id="nextB">Next</button>`}</div></div>`;
+  $("#examRun").innerHTML=h; paintInfo();
+  document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{ans[i]=+b.dataset.o; renderQ();});
+  const ta=$("#taIn")||$("#gapIn"); if(ta){ ta.value=ans[i]||""; ta.oninput=()=>{ans[i]=ta.value; const nb=document.querySelector(`[data-go="${i}"]`); if(nb) nb.classList.toggle("done",ta.value.trim()!=="");}; }
+  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{running.i=+b.dataset.go; renderQ();});
+  if($("#prevB")) $("#prevB").onclick=()=>{running.i--; renderQ();};
+  if($("#nextB")) $("#nextB").onclick=()=>{running.i++; renderQ();};
+  if($("#finB")) $("#finB").onclick=()=>{
+    const empty=ans.filter(a=>a===null||a==="").length;
+    if(empty && !confirm(`You have ${empty} unanswered question(s). Finish anyway?`)) return;
+    finish(false);
+  };
+}
+function isRight(q,a){
+  if(a===null||a==="") return false;
+  if(q.type==="mcq") return a===q.a;
+  const n=norm(a).replace(/^["']|["']$/g,"");
+  return q.acc.some(x=>norm(x)===n);
+}
+function finish(timeUp){
+  const {E,ans}=running; clearInterval(running.timer);
+  const res=E.q.map((q,k)=>isRight(q,ans[k])); const score=res.filter(Boolean).length; const N=E.q.length;
+  const pct=Math.round(score/N*100);
+  const prev=store.get("hub-best-"+E.id); const prevN=prev?parseInt(prev):-1;
+  if(score>prevN) store.set("hub-best-"+E.id, score+" / "+N);
+  const verdict=pct>=90?"Excellent — you are ready!":pct>=75?"Very good. Review the red questions.":pct>=50?"Good start. Read the chapters for the red questions and try again.":"Go back to the coursebooks, then try again.";
+  let h=`<div class="exam"><div class="ex-bar">Mix Advanced 312 · ${esc(E.title)} · Result</div>
+  <div class="res-head" style="margin-top:18px"><div class="ring" style="--p:${pct}"><div><b>${score}/${N}</b><span>${pct}%</span></div></div>
+  <div><h2 style="margin-bottom:6px">${timeUp?"Time is up! ":""}${verdict}</h2><p>${esc(store.get("hub-name")||"Student")} · time used ${fmt(E.minutes*60-running.left)}</p>
+  <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><button class="btn lime" id="again">Try again</button><button class="btn ghost" id="back">All exams</button></div></div></div>`;
+  E.q.forEach((q,k)=>{
+    const a=ans[k]; let yours = a===null||a===""?"no answer": q.type==="mcq"? q.o[a] : a;
+    const right = q.type==="mcq"? q.o[q.a] : q.acc[0];
+    h+=`<div class="rv ${res[k]?"":"no"}"><div class="tag">Question ${k+1} · ${res[k]?"correct":"wrong"}</div><b>${esc(q.t)}</b>
+    ${res[k]?"":`<div class="you">Your answer: ${esc(yours)}</div>`}<div class="right">Correct answer: ${esc(right)}</div><div>${esc(q.e)}</div></div>`;
+  });
+  h+="</div>";
+  const id=E.id; running=null;
+  $("#examRun").innerHTML=h; window.scrollTo(0,0);
+  $("#again").onclick=()=>startExam(id); $("#back").onclick=showExamList;
+}
+document.querySelectorAll('#tabs a').forEach(a=>a.addEventListener('click',()=>{ if(a.dataset.v==='exams' && !running) showExamList(); }));
+route();
+</script>
+</body>
+</html>
