@@ -146,7 +146,6 @@ footer{color:var(--muted);text-align:center;font-size:13px;padding:20px}
     <a href="#home" data-v="home">🏠 Start</a>
     <a href="#book1" data-v="book1">📘 Book 1</a>
     <a href="#book2" data-v="book2">📗 Book 2</a>
-    <a href="#guide" data-v="guide">✅ Solutions</a>
     <a href="#tips" data-v="tips">💡 Tips</a>
     <a href="#exams" data-v="exams">📝 Exams</a>
   </nav>
@@ -156,15 +155,14 @@ footer{color:var(--muted);text-align:center;font-size:13px;padding:20px}
   <section class="view" id="v-home">
     <div class="hero"><span class="plus"></span><span class="ring"></span>
       <h1>Get ready for your exam! 🚀</h1>
-      <p>Follow the 5 steps. Read, practise, then take the exams.</p>
+      <p>Follow the 4 steps. Read, practise, then take the exams.</p>
     </div>
     <div class="namebox"><b>👋 Your name:</b><input id="nameIn" placeholder="Write your name for the exams" maxlength="30"></div>
     <div class="steps">
       <a class="step c1" href="#book1"><span class="num">1</span><h3>📘 Read Book 1</h3><p>Sessions 1–8</p></a>
       <a class="step c2" href="#book2"><span class="num">2</span><h3>📗 Read Book 2</h3><p>Sessions 9–16</p></a>
-      <a class="step c3" href="#guide"><span class="num">3</span><h3>✅ Practice test</h3><p>10 questions with answers</p></a>
-      <a class="step c4" href="#tips"><span class="num">4</span><h3>💡 Exam tips</h3><p>Small things the exam asks</p></a>
-      <a class="step c5" href="#exams"><span class="num">5</span><h3>📝 Take the exams</h3><p>Exam 1, Exam 2 and the Final</p></a>
+      <a class="step c4" href="#tips"><span class="num">3</span><h3>💡 Exam tips</h3><p>Small things the exam asks</p></a>
+      <a class="step c5" href="#exams"><span class="num">4</span><h3>📝 Take the exams</h3><p>Exam 1, Exam 2 and the Final</p></a>
     </div>
   </section>
 
@@ -886,67 +884,6 @@ when started:
 <h2>Answers and explanations</h2>
 <p>Count your correct answers. 45 or more: excellent. 35–44: very good. Under 35: read the chapters again and try once more.</p>
 <div class="tbl"><table><tr><th>#</th><th>Answer</th><th>Why</th></tr><tr><td>1</td><td>A</td><td>In a stack only the last (top) item can move. We can still read every item.</td></tr><tr><td>2</td><td>C</td><td>Each boat line is a stack, so only the last yacht can move.</td></tr><tr><td>3</td><td>C</td><td>Indexes start at 0, so the last index is the length minus 1.</td></tr><tr><td>4</td><td>A</td><td><code>temp</code> saves 3, <code>a</code> gets 7, then <code>b</code> gets the saved 3.</td></tr><tr><td>5</td><td>B</td><td>Without <code>temp</code>, the 3 is lost: <code>a</code> becomes 7, then <code>b</code> copies that 7.</td></tr><tr><td>6</td><td>C</td><td><code>temp</code> is the empty glass: it holds one value while the other moves.</td></tr><tr><td>7</td><td>D</td><td>4 × 3 = 12, then 12 − 2 = 10. <code>return</code> sends 10 back to <code>say</code>.</td></tr><tr><td>8</td><td>B</td><td>2 &gt; 3 is false, so the <code>else</code> part returns 0.</td></tr><tr><td>9</td><td>C</td><td><code>getpoint</code> gives 1 for every yacht in the right place. All 9 right = 9 points.</td></tr><tr><td>10</td><td>A</td><td>A boat line can hold at most 5 yachts, so we only move there if it has fewer than 5.</td></tr><tr><td>11</td><td>A</td><td>Linear search goes through the items one by one from the start.</td></tr><tr><td>12</td><td>D</td><td>It stops at the first match. If nothing matches, it stops at the end of the list.</td></tr><tr><td>13</td><td>B</td><td>The number 3 appears at indexes 0, 2 and 4: three times.</td></tr><tr><td>14</td><td>D</td><td>2, 4 and 6 are even: 3 numbers. (12 would be their sum.)</td></tr><tr><td>15</td><td>B</td><td>(2 + 4 + 9) ÷ 3 = 15 ÷ 3 = 5.</td></tr><tr><td>16</td><td>C</td><td><code>==</code> compares. A single <code>=</code> gives a value to a variable.</td></tr><tr><td>17</td><td>D</td><td>The answer of <code>ask</code> is text. We need a number to compare it with 1–9.</td></tr><tr><td>18</td><td>C</td><td>It checks index 1 (A), 2 (B), then finds C at index 3.</td></tr><tr><td>19</td><td>C</td><td>In our code <code>not</code> turns <code>True</code> into <code>False</code> and <code>False</code> into <code>True</code>.</td></tr><tr><td>20</td><td>A</td><td><code>not False</code> is <code>True</code>. That’s how a click picks the potion up.</td></tr><tr><td>21</td><td>D</td><td>Clones are numbered from 1. The extra item for index 0 keeps <code>my_list[cloneId]</code> right.</td></tr><tr><td>22</td><td>A</td><td><code>goTo(Pointer)</code> moves the actor to the mouse pointer.</td></tr><tr><td>23</td><td>C</td><td>We write the actor’s name, a dot, then <code>getClone(number)</code>.</td></tr><tr><td>24</td><td>D</td><td>One list for all the gifts plus one list for each colour: 1 + 3 = 4.</td></tr><tr><td>25</td><td>B</td><td><code>list2</code> gets every gift with <code>costumeId == 2</code>: three of them.</td></tr><tr><td>26</td><td>A</td><td>Clones also run the start event. The check stops clones from making clones.</td></tr><tr><td>27</td><td>B</td><td>Exchange sort compares item <code>i</code> with all items after it.</td></tr><tr><td>28</td><td>D</td><td>We only compare with the items after <code>i</code>, so <code>j</code> starts at <code>i + 1</code>.</td></tr><tr><td>29</td><td>C</td><td>The last item has no later item, so the outer loop stops one before it.</td></tr><tr><td>30</td><td>B</td><td>Bubble sort compares <code>i</code> and <code>i + 1</code>. The biggest item bubbles to the end.</td></tr><tr><td>31</td><td>C</td><td>4↔1, 4↔3, 4↔2: the list becomes <code>[1, 3, 2, 4]</code>. The 4 is now in its place.</td></tr><tr><td>32</td><td>A</td><td>4 swaps with 1, then with 3, then with 2: 3 swaps.</td></tr><tr><td>33</td><td>D</td><td>Each pass puts one more big item at the end, so the next pass can be shorter.</td></tr><tr><td>34</td><td>B</td><td>Items already in order are checked (<code>checks += 1</code>) but not swapped.</td></tr><tr><td>35</td><td>D</td><td><code>in</code> checks if the number is already drawn. We draw again so no number repeats.</td></tr><tr><td>36</td><td>C</td><td>12, 41 and 77 are in both lists: 3 hits.</td></tr><tr><td>37</td><td>A</td><td><code>when setup</code> runs before <code>when started</code>, so the settings are ready first.</td></tr><tr><td>38</td><td>D</td><td>A monitor is a box that shows a text and a variable’s value.</td></tr><tr><td>39</td><td>C</td><td>A bigger <code>speed</code> makes <code>-2 - speed</code> more negative, so the backdrop moves left faster.</td></tr><tr><td>40</td><td>A</td><td>The jump only starts when <code>canJump</code> is <code>True</code>. It becomes <code>True</code> again after landing.</td></tr><tr><td>41</td><td>B</td><td>The block repeats for each number in range 2 to 10, so the code is for i in range(2, 10).</td></tr><tr><td>42</td><td>C</td><td>3 &lt; 3 is false, so we go to else. 5 &lt; 3 is false, so c = 5 - 3 = 2. Then 5 + 3 + 2 = 10.</td></tr><tr><td>43</td><td>D</td><td>We compare the item, myList[i], with 6. The sum is 3 + 5 + 1 = 9.</td></tr><tr><td>44</td><td>A</td><td>A smaller item replaces num1 each time: this is minimum selection, so num1 = 2.</td></tr><tr><td>45</td><td>D</td><td>A number added to a text is joined to its end: Logiscool, then 0, 1 and 2.</td></tr><tr><td>46</td><td>C</td><td>When isStatic is True, the actor stays in place: gravity and forces do not move it.</td></tr><tr><td>47</td><td>A</td><td>Swaps: 9 with 5, 9 with 3, 9 with 7, then 5 with 3. That is 4 changes.</td></tr><tr><td>48</td><td>B</td><td>1 &lt; 3, so c = 3 + 1 = 4. Then 3 × 4 + 4 = 16.</td></tr><tr><td>49</td><td>A</td><td>Exchange sort: 3 swaps with 5 → [3, 10, 5], then 5 swaps with 10 → [3, 5, 10].</td></tr><tr><td>50</td><td>D</td><td>The loop adds 0, 1, 2, 3, 4. pop() with no index removes the last item, 4.</td></tr></table></div></article></div></section>
-  <section class="view" id="v-guide"><article class="content"><h1>Practice test solutions</h1><p class="sub">Visual and Text Programming exam · after Mix Advanced 312</p><p class="lead">These are the official practice test questions with their answers and explanations. Try each one yourself first, then open the answer.</p>
-<p>Practice test link: <a href="https://lsc.io/mixpractice" target="_blank" rel="noopener">lsc.io/mixpractice</a></p>
-<div class="gq"><h3>Question 1 of 10</h3><p><b>Which is the correct code form for this block code?</b></p><div class="blk"><span class="b-start">▶ When Started</span><span class="b-loop">get each item of <span class="b-range">range <i>2</i> to <i>10</i></span> as i</span></div><details><summary>Show answer</summary><pre class="code"><code>when started:
-    for i in range(2, 10):
-        pass</code></pre><p>This is the code that the block turns into on the text programming side.</p></details></div><div class="gq"><h3>Question 2 of 10</h3><p><b>What will the actor say?</b></p><pre class="code"><code>when started:
-    a = 5
-    b = 3
-    c = 3
-    if b &lt; c and a &gt; b:
-        c = a + b
-    else:
-        if a &lt; b:
-            a = b + 1
-        else:
-            c = a - b
-    say(a + b + c)</code></pre><details><summary>Show answer</summary><p class="ans">10</p><p>The first if goes to the else branch, because 3 &lt; 3 is false. Then 5 &lt; 3 is false too, so in the inner else c = 5 − 3 = 2. The actor says 5 + 3 + 2 = 10.</p></details></div><div class="gq"><h3>Question 3 of 10</h3><p><b>What should be the condition if we want to sum all the list values that are less than 6? Write exactly 1 condition in the gap.</b></p><pre class="code"><code>when started:
-    myList = [10, 3, 5, 1, 9]
-    sum1 = 0
-    for i in range(0, len(myList)):
-        if ____:
-            sum1 += myList[i]
-    say(sum1)</code></pre><details><summary>Show answer</summary><p class="ans">myList[i] &lt; 6   or   myList[i] &lt;= 5</p><p>We check the value of the list element at index i: less than 6, or less than or equal to 5.</p></details></div><div class="gq"><h3>Question 4 of 10</h3><p><b>What will be the value of the num1 variable after running this code?</b></p><pre class="code"><code>when started:
-    list1 = [55, 39, 2, 73, 5]
-    num1 = list1[0]
-    i = 1
-    while i &lt; len(list1):
-        if num1 &gt; list1[i]:
-            num1 = list1[i]
-        i += 1</code></pre><details><summary>Show answer</summary><p class="ans">2</p><p>num1 starts at 55. 39 is less than 55, so num1 becomes 39. 2 is less than 39, so it becomes 2. No later value is less than 2.</p></details></div><div class="gq"><h3>Question 5 of 10</h3><p><b>What will the actor say?</b></p><pre class="code"><code>when started:
-    text1 = &quot;Logiscool&quot;
-    for i in range(3):
-        text1 = text1 + i
-    say(text1)</code></pre><details><summary>Show answer</summary><p class="ans">Logiscool012</p><p>i goes from 0 to 2. Adding a number to a text puts it at the end as new characters.</p></details></div><div class="gq"><h3>Question 6 of 10</h3><p><b>Which of the following can make our actor ineffective for Scoolcode physics? (isCollides, collisionShape, isStatic, damping)</b></p><details><summary>Show answer</summary><p class="ans">isStatic</p><p>A static actor stays in place: it can't fall and can't be pushed.</p></details></div><div class="gq"><h3>Question 7 of 10</h3><p><b>How many changes will happen with a bubble sort on [9, 5, 3, 7]? Swap swaps the two list elements on the given indexes.</b></p><pre class="code"><code>list1 = [9, 5, 3, 7]
-n = len(list1)
-for i in range(n - 1):
-    for j in range(n - i - 1):
-        if list1[j] &gt; list1[j + 1]:
-            Swap(j, j + 1)</code></pre><details><summary>Show answer</summary><p class="ans">4</p><p>9↔5 → [5, 9, 3, 7]. 9↔3 → [5, 3, 9, 7]. 9↔7 → [5, 3, 7, 9]. Then back at the start, 5↔3 → [3, 5, 7, 9]. 4 swaps in total.</p></details></div><div class="gq"><h3>Question 8 of 10</h3><p><b>What will the actor say?</b></p><pre class="code"><code>def myMath(a, b, c):
-    if c &lt; a:
-        c = a + 1
-    return a * b + c
-
-when started:
-    say(myMath(3, 4, 1))</code></pre><details><summary>Show answer</summary><p class="ans">16</p><p>a = 3, b = 4, c = 1. Since 1 &lt; 3, c = 3 + 1 = 4. The function returns 3 × 4 + 4 = 16.</p></details></div><div class="gq"><h3>Question 9 of 10</h3><p><b>What will be the value of list1 after running this code? The Swap function runs a simple swap of the two elements.</b></p><pre class="code"><code>def Sort():
-    i = 0
-    while i &lt; len(list1) - 1:
-        j = i + 1
-        while j &lt; len(list1):
-            if list1[j] &lt; list1[i]:
-                Swap(list1[i], list1[j])
-            j += 1
-        i += 1
-
-when started:
-    list1 = [5, 10, 3]
-    Sort()</code></pre><details><summary>Show answer</summary><p class="ans">[3, 5, 10]</p><p>i = 0: 10 &lt; 5 is false; 3 &lt; 5 is true, swap → [3, 10, 5]. i = 1: 5 &lt; 10 is true, swap → [3, 5, 10].</p></details></div><div class="gq"><h3>Question 10 of 10</h3><p><b>What will be the value of myList after running this code?</b></p><pre class="code"><code>when started:
-    myList = []
-    for i in range(5):
-        myList.append(i)
-    myList.pop()
-    say(myList)</code></pre><details><summary>Show answer</summary><p class="ans">[0, 1, 2, 3]</p><p>The loop makes [0, 1, 2, 3, 4]. pop() removes the last element.</p></details></div></article></section>
   <section class="view" id="v-tips"><article class="content"><h1>Exam tips</h1><p class="sub">Read this the day before the exam.</p><h2>Before the exam: what the exam looks like</h2>
 <p>The <b>Visual and Text Programming exam</b> after Mix Advanced has <b>10 questions in 20 minutes</b>. You can move with <b>Previous</b> and <b>Next</b> and change your answers until you press <b>Finish</b>. There are three kinds of questions:</p>
 <div class="tbl"><table><tr><th>Kind</th><th>What you do</th><th>Tip</th></tr>
